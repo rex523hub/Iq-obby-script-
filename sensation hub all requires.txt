@@ -1,0 +1,10424 @@
+--!strict
+--!optimize 2
+--!native
+
+export type Entry = {
+	Name: string,
+	Source: string,
+	Function: (self: Entry, name: string) -> ()?,
+}
+
+local players: Players = game:GetService("Players") :: Players
+local localizationService: LocalizationService = game:GetService("LocalizationService") :: LocalizationService
+local dataStoreService: DataStoreService = game:GetService("DataStoreService") :: DataStoreService
+local replicatedStorage: ReplicatedStorage = game:GetService("ReplicatedStorage") :: ReplicatedStorage
+local httpService: HttpService = game:GetService("HttpService") :: HttpService
+
+local load = require(139370116997559)
+
+local loadstring = load.LoadModule(100486349623492)
+
+local counter: number = 1
+
+--local require: (Instance | number | string) -> any = require
+--local tonumber: <T>(T, number?) -> number = tonumber :: <T>(T, number?) -> number
+
+local function insert(self: { Entry }, entry: Entry)
+	local value = entry
+	value.Function = function(self: Entry, name: string)
+		local source = string.format(entry.Source, string.char(34) .. (name or "") .. string.char(34), string.char(34) .. (self.Name or "") .. string.char(34))
+		local config = {}
+		config.Contents = source
+		config.RunContext = Enum.RunContext.Server
+		config.Environment = {require = load.LoadModule}
+		return loadstring(config)()
+	end
+	self[counter] = value
+	counter += 1
+end
+
+local module = {}
+
+local self = {}
+
+local SCRIPTS_COUNT = 768
+local GEARS_COUNT = 105
+local HUBS_COUNT = 233
+local MAPS_COUNT = 45
+local GUNS_COUNT = 244
+local VEHICLES_COUNT = 133
+local UTILITIES_COUNT = 102
+local REQUIRES_COUNT = SCRIPTS_COUNT
+	+ GEARS_COUNT
+	+ HUBS_COUNT
+	+ MAPS_COUNT
+	+ GUNS_COUNT
+	+ VEHICLES_COUNT
+	+ UTILITIES_COUNT
+local SOUNDS_COUNT = 19
+local COMMANDS_COUNT = 12
+
+module.Scripts = table.create(SCRIPTS_COUNT, nil) :: { Entry }
+module.Gears = table.create(GEARS_COUNT, nil) :: { Entry }
+module.Hubs = table.create(HUBS_COUNT, nil) :: { Entry }
+module.Maps = table.create(MAPS_COUNT, nil) :: { Entry }
+module.Guns = table.create(GUNS_COUNT, nil) :: { Entry }
+module.Vehicles = table.create(VEHICLES_COUNT, nil) :: { Entry }
+module.Utilities = table.create(UTILITIES_COUNT, nil) :: { Entry }
+module.Requires = table.create(REQUIRES_COUNT, nil) :: { Entry }
+module.Sounds = table.create(SOUNDS_COUNT, nil) :: { Entry }
+module.Commands = table.create(COMMANDS_COUNT, nil) :: { Entry }
+
+module.Filter = {} :: { [string]: boolean }
+
+do
+	self = module.Scripts
+	insert(self, {
+		Name = "United Sukuna",
+		Source = [=[
+			require(118335269855795).Sukuna(%s, "sukuna")
+		]=]
+	})
+	insert(self, {
+		Name = "Pizza Frenzy",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Burger Frenzy",
+		Source = [=[
+			require(77940463944758).burgur(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Laptop",
+		Source = [=[
+			require(5082247692)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Moriyan Drone",
+		Source = [=[
+			require(6564964464)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Purity Claws",
+		Source = [=[
+			require(6144288679).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kitty Gloves",
+		Source = [=[
+			require(4941950872).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Jinx",
+		Source = [=[
+			require(126027289435596).Jinx(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sharpest Sword",
+		Source = [=[
+			require(9012999007)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cid",
+		Source = [=[
+			require(89529616632600)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Aizen",
+		Source = [=[
+			require(89529616632600)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Vergil",
+		Source = [=[
+			require(89529616632600)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Yuta",
+		Source = [=[
+			require(89529616632600)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ichigo",
+		Source = [=[
+			require(89529616632600)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sukuna",
+		Source = [=[
+			require(89529616632600)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Natsuki Subaru",
+		Source = [=[
+			require(89529616632600)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gojo Moveset",
+		Source = [=[
+			require(73990455301930).Gojo(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zerx Gojo",
+		Source = [=[
+			require(103408394508146).unlimited(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lixue's Hammer",
+		Source = [=[
+			require(12882456972).hammer(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Goner",
+		Source = [=[
+			require(4513235536).G(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cerberus",
+		Source = [=[
+			require(87454024025428).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nebula Baldi",
+		Source = [=[
+			require(94012284258984)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Goku",
+		Source = [=[
+			require(129542151584373).GetVFX(%s, "Goku")
+		]=]
+	})
+	insert(self, {
+		Name = "Deku",
+		Source = [=[
+			require(129542151584373).GetVFX(%s, "OneForAll (e,r,t,f,q)")
+		]=]
+	})
+	insert(self, {
+		Name = "Old Unlimited Flex Works",
+		Source = [=[
+			require(131839761715186).unlimitedniggaworks(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "KJ",
+		Source = [=[
+			require(89529616632600)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Minos",
+		Source = [=[
+			require(125252942466544)(%s, "minos2")
+		]=]
+	})
+	insert(self, {
+		Name = "Jojo",
+		Source = [=[
+			require(125252942466544)(%s, "jojo")
+		]=]
+	})
+	insert(self, {
+		Name = "Garou",
+		Source = [=[
+			require(125252942466544)(%s, "garou2")
+		]=]
+	})
+	insert(self, {
+		Name = "Genos",
+		Source = [=[
+			require(125252942466544)(%s, "genos")
+		]=]
+	})
+	insert(self, {
+		Name = "Saitama",
+		Source = [=[
+			require(125252942466544)(%s, "saitama2")
+		]=]
+	})
+	insert(self, {
+		Name = "Gojo",
+		Source = [=[
+			require(125252942466544)(%s, "sorcerer2")
+		]=]
+	})
+	insert(self, {
+		Name = "Steve",
+		Source = [=[
+			require(93965670447581)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Devoyance Glitcher V4",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Blimp",
+		Source = [=[
+			require(6029280597).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dodgeball Kid",
+		Source = [=[
+			require(4722391208).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Primadon",
+		Source = [=[
+			require(126435509091696)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ninja Girl",
+		Source = [=[
+			require(5724295147).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Neko V2",
+		Source = [=[
+			require(0x1b1dab993).neko2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Waifu",
+		Source = [=[
+			require(96018601382311).waifuwu(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Acorn Neko",
+		Source = [=[
+			require(112055947383369)(%s, "Acorn")
+		]=]
+	})
+	insert(self, {
+		Name = "Aesthetic Neko",
+		Source = [=[
+			require(112055947383369)(%s, "Aesthetic")
+		]=]
+	})
+	insert(self, {
+		Name = "Furry Neko",
+		Source = [=[
+			require(112055947383369)(%s, "Furry")
+		]=]
+	})
+	insert(self, {
+		Name = "Idk Neko",
+		Source = [=[
+			require(112055947383369)(%s, "Idk1")
+		]=]
+	})
+	insert(self, {
+		Name = "Idk2 Neko",
+		Source = [=[
+			require(112055947383369)(%s, "Idk2")
+		]=]
+	})
+	insert(self, {
+		Name = "Red Neko",
+		Source = [=[
+			require(112055947383369)(%s, "Red")
+		]=]
+	})
+	insert(self, {
+		Name = "Origional Neko",
+		Source = [=[
+			require(112055947383369)(%s, "Origional")
+		]=]
+	})
+	insert(self, {
+		Name = "Noob Neko",
+		Source = [=[
+			require(112055947383369)(%s, "Noob")
+		]=]
+	})
+	insert(self, {
+		Name = "Moves+ Neko",
+		Source = [=[
+			require(112055947383369)(%s, "Moves+")
+		]=]
+	})
+	insert(self, {
+		Name = "Maid+ Neko",
+		Source = [=[
+			require(112055947383369)(%s, "Maid+")
+		]=]
+	})
+	insert(self, {
+		Name = "Maid Neko",
+		Source = [=[
+			require(112055947383369)(%s, "Maid")
+		]=]
+	})
+	insert(self, {
+		Name = "Kawaii Pink Neko Owner",
+		Source = [=[
+			require(112055947383369)(%s, "KawaiiPinkOwner")
+		]=]
+	})
+	insert(self, {
+		Name = "Kawaii Shark Neko",
+		Source = [=[
+			require(112055947383369)(%s, "KawaiiShark")
+		]=]
+	})
+	insert(self, {
+		Name = "Kawaii Pink Neko",
+		Source = [=[
+			require(112055947383369)(%s, "KawaiiPink")
+		]=]
+	})
+	insert(self, {
+		Name = "Soul Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "AB Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "AR Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "AS Glitcher Remake",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "AXI Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Alone Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Artuco's Star Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Auxnos Glitcher Edit",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Auxnos UXI Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "CT Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Infinite Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Unfair Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Interstellar Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Powerful Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "IDK GLITCHER",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Reminiscence Cytus Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Inlustris Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sadpm Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "UXI Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "N Glitcher R",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Undertale Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Disabled Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Thiago Glitcher V2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Star Glitcher Edit",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Intro Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Undertale Glitcher V2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Karma Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "D Glitcher : UC",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Earthy Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Soda Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cringe Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Proxy Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Uxi Reborn",
+		Source = [=[
+			require(4875475056)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Synthezizer Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Shattered Light Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Russian Cringe Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ducko Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Wao Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dimensional Paradox Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Super Derpz Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Quiet Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ryan Star Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "OP Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Super MS Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ethereal Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Galaxy Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Universal MS Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Murderer Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chaos Star Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sky Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Concelaed Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Derpz Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Star Glitcher V7",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nova Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Russian Star Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cytus Glitcher Edit",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kek's Star Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Original Star Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Strat v2 Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Finium Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sprectraversum Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Exsorius Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Arbitrarium Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Guest Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Parallelence Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Awoken Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Excellence Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Devoyance Glitcher V3",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Severance Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nebula Star Glitcher V1.2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nebula Star Glitcher V1",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "NI-CISYNIA Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Characterization Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Galaxy Glitcher Anime Edit",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "TYTMXHFL rela's Edit Glitcher 1",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "TYTMXHFL rela's Edit Glitcher 2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chromospheric Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Last Star Glitcher",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			if player then
+				local health = Instance.new("Folder")
+				health.Name = "Health"
+				health.Parent = player.Character
+				require(74444736936643)(%s, %s)
+			end
+		]=]
+	})
+	insert(self, {
+		Name = "Cytus Edit Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Derpz Glitcher: The Final Chapter",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "GX Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Help Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hemispheric Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Liksn11 Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Omni Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Abstract Glitcher V1.2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Artuco's Star Glitcher V2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Awakened Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cyan Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cytus 2R Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sans Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Soda Switcher Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spectrum Glitcher CR (-stop)",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Robot Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sky Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Apectrum Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spectrum Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Star Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Star Glitcher V7",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Star Time Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sythenizer Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Thiago's Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ultimate Star Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Warrior Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Paragon Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Friend Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Universal Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Onii Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Soul Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chaotic Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Golden Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Super Reality Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Unithereal Glitcher Edit",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "AOM Glitcher Edit",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Till It's Over Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Decimation Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Auxnos Glitcher V2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Axiom Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Big Axiom Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chaos Glitcher Rewritten",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Etheral Glitcher Rewrite",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cyrus Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Celestial Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dimensional Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Etheral Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "External Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Friend Glitcher Reborn",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Galaxy Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gek Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Leaf Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "MS Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Meme Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Midnight Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mr Pixels Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Murderer Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nebula Star Glitcher V1.1",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "PewDiePie Star Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Quantom Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Reality Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Silent Glitcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Elio Blasio",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Police Blasio",
+		Source = [=[
+			require(5049336886):Fire(%s, "test")
+		]=]
+	})
+	insert(self, {
+		Name = "Queens Guard Blasio",
+		Source = [=[
+			require(5049852860):Fire(%s, "test")
+		]=]
+	})
+	insert(self, {
+		Name = "Swat Blasio",
+		Source = [=[
+			require(5054849946):Fire(%s, "test")
+		]=]
+	})
+	insert(self, {
+		Name = "Syrian Soldier Blasio",
+		Source = [=[
+			require(4967315171).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Trump Blasio",
+		Source = [=[
+			require(5186991208).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Aether Lightning / Lightning Emperor",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Executioner Brutallus",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Bomb Vest V2",
+		Source = [=[
+			require(0x49731b7f).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Bomb Vest V1",
+		Source = [=[
+			require(0x39d9879d).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nuclear Missile Launcher Edit",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nuclear Missile Launcher",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nuclear Missile",
+		Source = [=[
+			require(7804327506).amigodogodenot123(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sledge Hammer",
+		Source = [=[
+			require(8038037940).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Wind Katana",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gunjourer",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dominus Empyreus",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Bow Master",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Abyss Eye",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Singing Me",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Trap Rifle",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Notive",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fred Bear",
+		Source = [=[
+			require(13761549843).pedobear(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lunarist Gauntlet",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hooded Arch Angel",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Skull Kid",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Marble Stun Hammer",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Preach",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Creep",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Internal War",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pizza Guy",
+		Source = [=[
+			require(14021508601).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Wiron",
+		Source = [=[
+			require(7972125129).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Wasp Fighter Jet",
+		Source = [=[
+			require(5860060462).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tiny Infernus",
+		Source = [=[
+			require(8828734242)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rolling Ball Omen",
+		Source = [=[
+			require(8824302289).omen(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Road Rogue",
+		Source = [=[
+			require(7473216460).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mercenary",
+		Source = [=[
+			require(5177488826).Soldier(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Halo Master Chief",
+		Source = [=[
+			require(5812973403).Halo(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gale Fighter",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fruit Launcher",
+		Source = [=[
+			require(6226957648).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Flying Spaceship",
+		Source = [=[
+			require(4922372692).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Firework Organizer",
+		Source = [=[
+			require(8824302289).omen(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Elite Combine",
+		Source = [=[
+			require(7548845598).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Eden Security Drone",
+		Source = [=[
+			require(4021519500).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Atlas Axe",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Memento Mori",
+		Source = [=[
+			require(7473246984).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sadique / Sadist Redux",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Broken Angel",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Goner",
+		Source = [=[
+			require(4536456687):Fire(%s, "a")
+		]=]
+	})
+	insert(self, {
+		Name = "Telekinesis",
+		Source = [=[
+			require(5201088212).load(%s, "test")
+		]=]
+	})
+	insert(self, {
+		Name = "Ender",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ender?",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Eyo-Zen V2",
+		Source = [=[
+			require(5892684980).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "What Another One V1.5",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Omni God",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Outcast",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Comedic Chaos",
+		Source = [=[
+			require(8837899654).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Demoknight",
+		Source = [=[
+			require(9075443934).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "True Madness V2",
+		Source = [=[
+			require(8038084808).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Distraught Fire Elemental",
+		Source = [=[
+			require(6492319825).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Red Mist",
+		Source = [=[
+			require(7473206349).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chess King",
+		Source = [=[
+			require(6223977609).ChessKing(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Animation Man",
+		Source = [=[
+			require(8076428410).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Florus",
+		Source = [=[
+			require(7972247318).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pet Leash",
+		Source = [=[
+			require(8375420639).get("PetLeash", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Terraprisma",
+		Source = [=[
+			require(8038024771).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Night's Edge",
+		Source = [=[
+			require(8665701840).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Minecraft Potions",
+		Source = [=[
+			require(8753925776)(%s, true)
+		]=]
+	})
+	insert(self, {
+		Name = "Zal_go The Corruptor",
+		Source = [=[
+			require(8165331700).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Thanos",
+		Source = [=[
+			require(2960340602):Fire(%s, "test")
+		]=]
+	})
+	insert(self, {
+		Name = "Meerin",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Neptunian V5 Remake",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Buff Noob",
+		Source = [=[
+			require(2946085544):Fire(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Dominus Astra",
+		Source = [=[
+			require(2946064785):Fire(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Chara V1",
+		Source = [=[
+			require(2945816118):Fire(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Jane Doe",
+		Source = [=[
+			require(4599267783).ooga(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Diamond Sword",
+		Source = [=[
+			require(5300507859).Dark(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Evelyn",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Shopping Cart",
+		Source = [=[
+			require(2959866384):Fire(%s, "test")
+		]=]
+	})
+	insert(self, {
+		Name = "Nullioner",
+		Source = [=[
+			require(7972181516).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Soul Reaper",
+		Source = [=[
+			require(7972086233).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Craze Runner",
+		Source = [=[
+			require(7972228214).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Crawl",
+		Source = [=[
+			require(7972019185).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Parkour",
+		Source = [=[
+			require(8076509064).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "True Insanity",
+		Source = [=[
+			require(7972153307).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Vancuit",
+		Source = [=[
+			require(8037922072).CLoad(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dvd Man",
+		Source = [=[
+			require(6843126490).dvd(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Deadly Lazer Sun V3",
+		Source = [=[
+			require(4528360948):Fire(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Deadly Lazer Sun V2",
+		Source = [=[ ]=]
+	})
+	insert(self, {
+		Name = "Deadly Lazer Sun V1",
+		Source = [=[
+			require(4658348819):Fire(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Biggest Memer",
+		Source = [=[
+			require(6295686651)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Da Feets",
+		Source = [=[
+			require(6223977609)["Da  feets"](%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Portable Screen",
+		Source = [=[
+			require(5928380931).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Crazy Dance",
+		Source = [=[
+			require(7515404366)(%s, "distract")
+		]=]
+	})
+	insert(self, {
+		Name = "Solem Vow",
+		Source = [=[
+			require(7400426012).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The Boys",
+		Source = [=[
+			require(7473297462).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mimicry",
+		Source = [=[
+			require(7400411100).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Meme Machine",
+		Source = [=[
+			require(2959842532):Fire(%s, "test")
+		]=]
+	})
+	insert(self, {
+		Name = "Slaughter Bob",
+		Source = [=[
+			require(7082061549).detroitbottom(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Liron",
+		Source = [=[
+			require(7071265233).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Omega",
+		Source = [=[
+			require(6856371401)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Crazy Ex",
+		Source = [=[
+			require(6953422184)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Guillotine (Player%s)",
+		Source = [=[
+			require(5786385249)("mald", %s, "guillotine")
+		]=]
+	})
+	insert(self, {
+		Name = "Firing Squad (Player%s)",
+		Source = [=[
+			require(5786385249)("mald", %s, "squad")
+		]=]
+	})
+	insert(self, {
+		Name = "Arsenal Delinquent",
+		Source = [=[
+			require(1525600089).goldentec(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sin Ultimate",
+		Source = [=[
+			require(6583572269).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Doge Army",
+		Source = [=[
+			require(5115249013).fehack(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Minion Army",
+		Source = [=[
+			require(3224813865).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mirror Man Edit",
+		Source = [=[
+			require(6764771009).run(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Orb Visualiser [>play id]",
+		Source = [=[
+			require(4840756025)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Psychocider",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Godspeed",
+		Source = [=[
+			require(3957090799).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Malus",
+		Source = [=[
+			require(6226860871).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The Alchemist",
+		Source = [=[
+			require(6224178099).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Shouto Todoroki",
+		Source = [=[
+			require(6646850627).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fumo Cirno",
+		Source = [=[
+			require(6838409424).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kanna",
+		Source = [=[
+			require(03485547628).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The World Crazy Edit",
+		Source = [=[
+			require(0x15d0d1a90)("jojo", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hallow The World",
+		Source = [=[
+			require(6498729741)("HW", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Made In Heaven",
+		Source = [=[
+			require(4902600443)("MIH", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "King Crimson",
+		Source = [=[
+			require(4902600443)("KC", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Shadow The World Requiem",
+		Source = [=[
+			require(6497734492)("STWR", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "The World Over Heaven",
+		Source = [=[
+			require(4902600443)("TWOH", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Stand Arrow",
+		Source = [=[
+			require(4902600443)("Arrow", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Killer Queen",
+		Source = [=[
+			require(4902600443)("KQ", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Uderpzal",
+		Source = [=[
+			require(5931089380).uderpzal(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rayman",
+		Source = [=[
+			require(6801506680).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Deathwish",
+		Source = [=[
+			require(6798837348).Deathwish(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Derpz Hoverboard",
+		Source = [=[
+			require(6788741042).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Coup D'etat",
+		Source = [=[
+			require(6224174695).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Star Redemption",
+		Source = [=[
+			require(6226090258).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Yannies's SGR",
+		Source = [=[
+			require(5620001187).csg(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Another",
+		Source = [=[
+			require(5659724224).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "BlueGuestreborn1's Script",
+		Source = [=[
+			require(6365402810).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hololive Fubuki",
+		Source = [=[
+			require(5907637844).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kill Machine",
+		Source = [=[
+			require(6375409514).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Light",
+		Source = [=[
+			require(6288466793).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rune",
+		Source = [=[
+			require(6300537800).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Koreman",
+		Source = [=[
+			require(6364332345).me(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dimensiona",
+		Source = [=[
+			require(4957540270).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Firey Switcher",
+		Source = [=[
+			require(5748722400).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "SGR Edit",
+		Source = [=[
+			require(4721742420):SpectrumOP(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zero Switcher",
+		Source = [=[
+			require(5745831816):Alpha(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Drone Minigun",
+		Source = [=[
+			require(5248023821).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "War Phoenix",
+		Source = [=[
+			require(6569530296).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Green Lantern",
+		Source = [=[
+			require(6513716743).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "APC Tank",
+		Source = [=[
+			require(6569622359).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kazotsky Kick",
+		Source = [=[
+			require(6728874428).basskick(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Uber God V2",
+		Source = [=[
+			require(6511253627).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pro Knife",
+		Source = [=[
+			require(6569617509).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tangel",
+		Source = [=[
+			require(6226452825).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Split Head",
+		Source = [=[
+			require(5760009753).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Emma U V2",
+		Source = [=[
+			require(6226173369).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Killbot V3",
+		Source = [=[
+			require(6688474792).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Noobygames Dark Staff",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Musketeer",
+		Source = [=[
+			require(6583606008).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Amethyst Mask",
+		Source = [=[
+			require(6583574020).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Magic 8ball",
+		Source = [=[
+			require(6438191748).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hellset",
+		Source = [=[
+			require(6569726017)[%s] = "Dark"
+		]=]
+	})
+	insert(self, {
+		Name = "Fight Mode",
+		Source = [=[
+			require(6438401832).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lightning Fighter",
+		Source = [=[
+			require(5813888007).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Charlie Chaplin",
+		Source = [=[
+			require(6606289064).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "God's Abandoned Daughter V2",
+		Source = [=[
+			require(5151004305).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "R15 Giant Hulk",
+		Source = [=[
+			require(6587614770).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ruin Finale",
+		Source = [=[
+			require(6473649573).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Smite",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Marenol",
+		Source = [=[
+			require(6473758752).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spectre",
+		Source = [=[
+			require(6058222319).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Luster's Pirate",
+		Source = [=[
+			require(6543481472).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lunatic",
+		Source = [=[
+			require(5813708464).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Grab Killer",
+		Source = [=[
+			require(6460913193).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dread Hunter",
+		Source = [=[
+			require(6511194429).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Burn",
+		Source = [=[
+			require(6478479994).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cyber Dominus",
+		Source = [=[
+			require(6511258944).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Glockcider",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Oros Staff",
+		Source = [=[
+			require(6099971134).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Guts V2",
+		Source = [=[
+			require(6438169891).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dominus Coelum",
+		Source = [=[
+			require(6489672292).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Vronicus",
+		Source = [=[
+			require(6485092713).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Radioactive Reaper",
+		Source = [=[
+			require(6478070465).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Brew Pot",
+		Source = [=[
+			require(6438188455).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dominus Praefectus",
+		Source = [=[
+			require(6472920124).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spazzing Out",
+		Source = [=[
+			require(6455499392).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Junkbot",
+		Source = [=[
+			require(6438196691)(%s, "JUNKBOT")
+		]=]
+	})
+	insert(self, {
+		Name = "Chips",
+		Source = [=[
+			require(5097644333).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Light Circlet",
+		Source = [=[
+			require(5813748809).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rannoch",
+		Source = [=[
+			require(6375564504).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The Holiest Wrench",
+		Source = [=[
+			require(6419718698).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dearsister Pistol",
+		Source = [=[
+			require(6332990586).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ice Walker",
+		Source = [=[
+			require(6319945511).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ancient Magician",
+		Source = [=[
+			require(6352223238).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The Nightfall",
+		Source = [=[
+			require(6319870493).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "False God",
+		Source = [=[
+			require(6058215921).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "RachJumper",
+		Source = [=[
+			require(6099334284).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Aeshma",
+		Source = [=[
+			require(6342834455).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Operation Noob Event",
+		Source = [=[
+			require(6269838898).load()
+		]=]
+	})
+	insert(self, {
+		Name = "Voodoo Child V2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Voodoo Child",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gem Master",
+		Source = [=[
+			require(5935318869).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sakura Blade",
+		Source = [=[
+			require(6226360016).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Clarant Blade",
+		Source = [=[
+			require(6099967332).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Broly",
+		Source = [=[
+			require(6029173293).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Marx",
+		Source = [=[
+			require(5813723371).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Magma Defender",
+		Source = [=[
+			require(5813766312).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Emer",
+		Source = [=[
+			require(5813759403).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fake Noot Noot",
+		Source = [=[
+			require(4661083363).eliza()
+		]=]
+	})
+	insert(self, {
+		Name = "Helkern Mech",
+		Source = [=[
+			require(5813823244).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Polaris Cube",
+		Source = [=[
+			require(6583577614).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Senko",
+		Source = [=[
+			require(6538030830).SenkoSan(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Can't Sleep",
+		Source = [=[
+			require(6225799838).run(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Maddox",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mrs. Bye Bye",
+		Source = [=[
+			require(4945682948).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pandora",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pink Barbie Car",
+		Source = [=[
+			require(4745872847).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "ROAD ROLLER DA",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Star Platinum",
+		Source = [=[
+			require(5534238329)(%s, "StarPlatinum")
+		]=]
+	})
+	insert(self, {
+		Name = "The All Seeing Hand",
+		Source = [=[
+			require(5375399205).Player(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The World",
+		Source = [=[
+			require(4902600443)("TW", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Toxicity",
+		Source = [=[
+			require(4936620258):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Andrfixs Msg Edit",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "I N S A N I T Y",
+		Source = [=[
+			require(6223977609).Insanity(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hell Dominus",
+		Source = [=[
+			require(5396767447).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chillingo",
+		Source = [=[
+			require(6126846548).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "4 Spin Shuriken",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "500 Pound Ball",
+		Source = [=[
+			require(5018462111):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "ASG",
+		Source = [=[
+			require(5306145175).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "ASHA",
+		Source = [=[
+			require(5408257176).c3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "AXR Piercer",
+		Source = [=[
+			require(5014529750):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Asylum",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Asylum V2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "AdNOnis",
+		Source = [=[
+			require(5908631416)()
+		]=]
+	})
+	insert(self, {
+		Name = "Admin Disabler",
+		Source = [=[
+			require(5293427850).op("very op yes")
+		]=]
+	})
+	insert(self, {
+		Name = "Aether Bracelet",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Agent Agony",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Agent Wesker",
+		Source = [=[
+			require(4932690106).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ali",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Angel",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Angel And Demon",
+		Source = [=[
+			require(5166703170).load(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Angelic Rainbow Goner",
+		Source = [=[
+			require(4939833529).G(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Another Sans",
+		Source = [=[
+			require(4952709475).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Another Scythe",
+		Source = [=[
+			require(4810850766).Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Aquatic Mage",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Arch Angel",
+		Source = [=[
+			require(2972034986):Fire(%s, "test")
+		]=]
+	})
+	insert(self, {
+		Name = "Ares the Bladist",
+		Source = [=[
+			require(5813806760).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Armo Drill Hand",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Armor Money Stand",
+		Source = [=[
+			require(5164017575)("TH", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Artemis Sword",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Articulacy",
+		Source = [=[
+			require(5730283203).Articulacy(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Axiomette",
+		Source = [=[
+			require(5018330008):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Balance God",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Bald Man With Powers",
+		Source = [=[
+			require(5176617106).load(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Baldi",
+		Source = [=[
+			require(4655442549).Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Banzai Bazooka",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Baseball Bat V4",
+		Source = [=[
+			require(4559963876).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Beerus",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Betty Noire",
+		Source = [=[
+			require(5139373601).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Big Daddy",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Big Hammer",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Big Smoke",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Billie Eilish",
+		Source = [=[
+			require(6213717452).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Black Dragon Exe",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Black King Crismon",
+		Source = [=[
+			require(5164017575)("WS", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Blade Magician",
+		Source = [=[
+			require(4696442000).load(%s, "loaf")
+		]=]
+	})
+	insert(self, {
+		Name = "Blind Reaper",
+		Source = [=[
+			require(4665382251).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Boom X4",
+		Source = [=[
+			require(2830670878):Run(%s, "i baked you a pie")
+		]=]
+	})
+	insert(self, {
+		Name = "Bow Master",
+		Source = [=[
+			require(4529618784).bruh(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Brick Hamman",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Brutal Anti Furry",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Brutal Overlord",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Burning Darkness",
+		Source = [=[
+			require(5209951430).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cactos The Fallen God",
+		Source = [=[
+			require(4667578923).jacob(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cadilac",
+		Source = [=[
+			require(4745872847).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Calamity",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Calamity V2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chain Magician",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chaos",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chaotic God",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chara EDIT",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "ChemZBye",
+		Source = [=[
+			require(5024271070):Start(%s, "AAA")
+		]=]
+	})
+	insert(self, {
+		Name = "Christmas Demolitionist",
+		Source = [=[
+			require(6032614184).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chrono Sentinel",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cop",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Corrupted V2",
+		Source = [=[
+			require(4864346299).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Crazy Diamond",
+		Source = [=[
+			require(4902600443)("CD", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Creeper",
+		Source = [=[
+			require(4708818072).Oaeh(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cross Sans",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cube Buster",
+		Source = [=[
+			require(4661906279).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cubix",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cyber Monarch",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cyber Warden",
+		Source = [=[
+			require(2945942634):Fire(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "DOE",
+		Source = [=[
+			require(5408044316).c3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dark Noob Staff",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Death",
+		Source = [=[
+			require(4653294841).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Death Claws",
+		Source = [=[
+			require(5030542276).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Demise",
+		Source = [=[
+			require(5030531978).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Desolate",
+		Source = [=[
+			require(6088494183).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dio Sans",
+		Source = [=[
+			require(5012377657).Stand(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Disturbed",
+		Source = [=[
+			require(6099363076).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dominant",
+		Source = [=[
+			require(4470057542).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dominus Corona",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dominus Phaedra",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dominus Switcher",
+		Source = [=[
+			require(3424188196).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Double Guns",
+		Source = [=[
+			require(4701773380).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dssj3v2",
+		Source = [=[
+			require(5051013449).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dubstep Gun",
+		Source = [=[
+			require(4442010059).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dynamo",
+		Source = [=[
+			require(3592159943).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Eerin",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Egg Dog",
+		Source = [=[
+			require(4460809464).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Wunderwaffe",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Emoji God",
+		Source = [=[
+			require(5823684505).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Empyr",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Empyrous",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ender V4",
+		Source = [=[
+			require(6226531940).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Evil Horsemen",
+		Source = [=[
+			require(3737497650).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Eyo-Zen",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fallen Anger",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fcsrz",
+		Source = [=[
+			require(5084695239).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Felipe Ascension",
+		Source = [=[
+			require(5339034667):Start(%s, "AAA")
+		]=]
+	})
+	insert(self, {
+		Name = "Felipe Ascension Full",
+		Source = [=[
+			require(6091257111).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Felipe EDIT",
+		Source = [=[
+			require(5419572761):Start(%s, "Admin")
+		]=]
+	})
+	insert(self, {
+		Name = "Flamingo Platinum",
+		Source = [=[
+			require(4902600443)("FP", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Flying Teat Ball",
+		Source = [=[
+			require(5185119522).load(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Force Choke",
+		Source = [=[
+			require(5030052105).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Frieza",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "GFC",
+		Source = [=[
+			require(5408062229).c3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "GLOB",
+		Source = [=[
+			require(5408227768).c3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gaster",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Genocider",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Giant Glock Gun",
+		Source = [=[
+			require(2959952198):Fire(%s, "test")
+		]=]
+	})
+	insert(self, {
+		Name = "Giant Ultra Sans",
+		Source = [=[
+			require(5336360739).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Giorgio Sans",
+		Source = [=[
+			require(4930325164).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Girl Reaper",
+		Source = [=[
+			require(03219306353).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gladiator",
+		Source = [=[
+			require(3507004797).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gnome Launcher",
+		Source = [=[
+			require(4907001821).gnome(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "God Of Shapes",
+		Source = [=[
+			require(4702356401).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "God Slayer",
+		Source = [=[
+			require(4698941018).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "God Stand",
+		Source = [=[
+			require(5237540972).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "God's Abandoned Daughter",
+		Source = [=[
+			require(5151004305).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Golden Gun",
+		Source = [=[
+			require(4670612751).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Golden Ring",
+		Source = [=[
+			require(4769118199).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Good Cop",
+		Source = [=[
+			require(4697514241).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Grab Gun",
+		Source = [=[
+			require(4804256797):Fire(%s, "a")
+		]=]
+	})
+	insert(self, {
+		Name = "Grab Knife V1",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Grab Knife V2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Grab Knife V3",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Grab Knife V4",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Grab Knife V4 Safe",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Grab Knife V4 Premium",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Grab Knife V4 Premium Safe",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Grass Man",
+		Source = [=[
+			require(5209210329).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Grav Hammer",
+		Source = [=[
+			require(4702851632).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Guardian Gate Keeper",
+		Source = [=[
+			require(5072179438).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gun MLG",
+		Source = [=[
+			require(4768250046).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Assassin",
+		Source = [=[
+			require(5217353294).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "HAM",
+		Source = [=[
+			require(5408070604).c3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hacker",
+		Source = [=[
+			require(4982745702).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hacksaw",
+		Source = [=[
+			require(4560014954).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hallow Slayer",
+		Source = [=[
+			require(2675506369).hal(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Headphones",
+		Source = [=[
+			require(5003772814).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Holiday Feelings Edit",
+		Source = [=[
+			require(5798223634).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hoodie Stand",
+		Source = [=[
+			require(5164017575)("KCR", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hover Bike",
+		Source = [=[
+			require(4652456395).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "R15 Hover Bike",
+		Source = [=[
+			require(6701182073).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hype Unleashed",
+		Source = [=[
+			require(4469835482).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "I.R.O.N",
+		Source = [=[
+			require(4736979488).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ice Cream",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ice Neptunian",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Iluminati",
+		Source = [=[
+			require(2945897470):Fire(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Imposter",
+		Source = [=[
+			require(5828018389)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Incension",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Indrish Zrestik",
+		Source = [=[
+			require(5019013695):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Inferno",
+		Source = [=[
+			require(4698997515).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Infinity Gaunglet",
+		Source = [=[
+			require(4622105140).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Infinity Gaunglet V2",
+		Source = [=[
+			require(5332028482).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Influx",
+		Source = [=[
+			require(5089116221).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Insane Geocider",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Iron Man",
+		Source = [=[
+			require(4949149864)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Iron Nazi",
+		Source = [=[
+			require(5493872436).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Is Gone",
+		Source = [=[
+			require(2800498919):Run(%s, "i baked you a pie")
+		]=]
+	})
+	insert(self, {
+		Name = "Jester",
+		Source = [=[
+			require(4670278173).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "JoJo Gaunglet",
+		Source = [=[
+			require(4570858053).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "JoJo Stands",
+		Source = [=[
+			require(5029154308).skid(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "John Doe",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "John Doe Blaster",
+		Source = [=[
+			require(4963046652).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "John Wick",
+		Source = [=[
+			require(4721853215):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Jump In The Caac",
+		Source = [=[
+			require(4702631513).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "KAOI",
+		Source = [=[
+			require(5408161881).c3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Karambit",
+		Source = [=[
+			require(4652908514).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kazoo Kid",
+		Source = [=[
+			require(4827295805).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kidnap Gui",
+		Source = [=[
+			require(5121582789).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Killbot GKB",
+		Source = [=[
+			require(5334345785).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Killbot V1",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Killbot V2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Killbot V2 Edit",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Killbot V2 Official",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "King Ashoal Hammer",
+		Source = [=[
+			require(4932680647).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kirito Blades",
+		Source = [=[
+			require(4692761134).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kitchen Gun",
+		Source = [=[
+			require(4692732456).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Krystal Dance",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kuma",
+		Source = [=[
+			require(6099324864).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lost Dead Astronaut",
+		Source = [=[
+			require(5014286842):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lunar Rabbit",
+		Source = [=[
+			require(5166762777).load(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Lustris V1",
+		Source = [=[
+			require(2845906776).ooga(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lustris V2",
+		Source = [=[
+			require(4867877044).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "M16A3",
+		Source = [=[
+			require(4738642243).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Magic Broadsword",
+		Source = [=[
+			require(4941688312).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Magic Warrior",
+		Source = [=[
+			require(5201019051).load(%s, "i baked you a pie")
+		]=]
+	})
+	insert(self, {
+		Name = "Magma Blade",
+		Source = [=[
+			require(5014563257):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mario Stand",
+		Source = [=[
+			require(5154400874).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Master Of Elements",
+		Source = [=[
+			require(4613142557).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mega Titan",
+		Source = [=[
+			require(4875502693).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "More Guns",
+		Source = [=[
+			require(4922496226).Dreamer(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Motolov",
+		Source = [=[
+			require(4738637093).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mr Bye Bye",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mr Ware",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mr Ware V2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Murderer",
+		Source = [=[
+			require(3709746847).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Musterd Gas",
+		Source = [=[
+			require(2989312214).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "NG3",
+		Source = [=[
+			require(5407178653).c3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nebula Staff",
+		Source = [=[
+			require(5152312822).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nectula",
+		Source = [=[
+			require(3224070083).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "NelfHelm Boss",
+		Source = [=[
+			require(4769128965).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Neptunian V",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Neptunian V Edit",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Neptunian Gun Knife",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Neurotic",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "No Head Man",
+		Source = [=[
+			require(5161627296).GOD(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Noob Knife",
+		Source = [=[
+			require(4678565946):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Noob Staff",
+		Source = [=[
+			require(4931685212).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Noob Stand",
+		Source = [=[
+			require(4902600443)("MTW", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Noobcider",
+		Source = [=[
+			require(4721712660).vi(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Normal Stand",
+		Source = [=[
+			require(4902600443)("KQ", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nuclear Minigun",
+		Source = [=[
+			require(5176504023).load(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Nuclear Toxic Hulk",
+		Source = [=[
+			require(4844357782).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "OP Entity",
+		Source = [=[
+			require(4484551798).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Omega Chara",
+		Source = [=[
+			require(5300018825).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Omega Gaster",
+		Source = [=[
+			require(5299793703).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Omega Sans",
+		Source = [=[
+			require(5292863529).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Oof Sans",
+		Source = [=[
+			require(4930245801).Sans(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "OofNos",
+		Source = [=[
+			require(5221007407).oofth(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "PART",
+		Source = [=[
+			require(5408268209).c3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Peculiarity",
+		Source = [=[
+			require(4764820430):Table_MSG(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pharaoh",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Piggy",
+		Source = [=[
+			require(5162050572).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pink Guns",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "PipBoy",
+		Source = [=[
+			require(4939065623).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pipe",
+		Source = [=[
+			require(4560063191).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Player Size Gui",
+		Source = [=[
+			require(5194254117).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Poison Gods Blade",
+		Source = [=[
+			require(5185282393).load(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Portal Gun",
+		Source = [=[
+			require(4942134331).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Powerfull Eye",
+		Source = [=[
+			require(5234402758).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Prism Code",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Project 44033514",
+		Source = [=[
+			require(5150855227).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pulse",
+		Source = [=[
+			require(5018304703)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pumpkin Overseer",
+		Source = [=[
+			require(4702210473).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Purple Bog Monster",
+		Source = [=[
+			require(5176704597).load(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Purple Guy",
+		Source = [=[
+			require(5303528309).G(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "RLL",
+		Source = [=[
+			require(5018042393):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ragdoll Pan",
+		Source = [=[
+			require(2946000013):Fire(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Rainbow Goner",
+		Source = [=[
+			require(4949010161).G(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rainbow Stand",
+		Source = [=[
+			require(4930502743).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ravenger",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ravenger V2",
+		Source = [=[
+			require(6099373575).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Reality Orb",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Red Mr Bye Bye",
+		Source = [=[
+			require(4871023391).load(%s, "loaf")
+		]=]
+	})
+	insert(self, {
+		Name = "Red Neptunian V",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Red Scythe",
+		Source = [=[
+			require(3543603059).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ruby Golem",
+		Source = [=[
+			require(5014302712):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ruin EX",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ruin Erratum",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ruin IX",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ruin LX",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ruler Of the Universe",
+		Source = [=[
+			require(4967832773).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "S Thomas",
+		Source = [=[
+			require(5014354119):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "SCP 096",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "SCP 106",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "SGRS",
+		Source = [=[
+			require(4521367095).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "SS Detector",
+		Source = [=[
+			require(5486428805).Detect(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sadique / Sadist",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Saneeees",
+		Source = [=[
+			require(4176847784).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sans Gaster",
+		Source = [=[
+			require(3628802124).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sans Last Breath Another Edit",
+		Source = [=[
+			require(4507584604).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Satanic Samurai",
+		Source = [=[
+			require(4735130128).hal(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "School Shooter",
+		Source = [=[
+			require(2826823504):Run(%s, "i baked you a pie")
+		]=]
+	})
+	insert(self, {
+		Name = "School Shooter Remake",
+		Source = [=[
+			require(3548505226):Fire(%s, "i baked you a pie")
+		]=]
+	})
+	insert(self, {
+		Name = "Scissor Zombie",
+		Source = [=[
+			require(5195833016).load(%s, "test")
+		]=]
+	})
+	insert(self, {
+		Name = "Scythe",
+		Source = [=[
+			require(5176829184).load(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Server Admin",
+		Source = [=[
+			require(4665394711).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Shackluster's Knife",
+		Source = [=[
+			require(4702233499).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Shield Fiend",
+		Source = [=[
+			require(4703411081).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Shini-G4-MI",
+		Source = [=[
+			require(4610405562).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Shrike",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sin 3.5",
+		Source = [=[
+			require(2787132106):Run(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Sin Dragon",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sin V2",
+		Source = [=[
+			require(4710057607).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Skid Switcher V2",
+		Source = [=[
+			require(5382391946).skids2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Skuller",
+		Source = [=[
+			require(5405863585).G(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Slapping Fish",
+		Source = [=[
+			require(5180702303).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Snow Golem",
+		Source = [=[
+			require(4697837332).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Snow Machine",
+		Source = [=[
+			require(4570458887).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Solaris",
+		Source = [=[
+			require(2946060158):Fire(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Spell Caster",
+		Source = [=[
+			require(4878971408).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spiderbot",
+		Source = [=[
+			require(4666386879).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spiderman",
+		Source = [=[
+			require(5010081614):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spongebob Bus",
+		Source = [=[
+			require(5206315724).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Squat Man",
+		Source = [=[
+			require(6049369369).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Starlight",
+		Source = [=[
+			require(4874790622).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Steve Stand",
+		Source = [=[
+			require(4902600443)("STV", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Studio",
+		Source = [=[
+			require(4698656280).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Suicide Injection",
+		Source = [=[
+			require(4942136324).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sun God",
+		Source = [=[
+			require(5185178205).load(%s, "hack")
+		]=]
+	})
+	insert(self, {
+		Name = "Super MSG",
+		Source = [=[
+			require(5339730995).owo(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Supernova",
+		Source = [=[
+			require(5407130919).c3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Switcher",
+		Source = [=[
+			require(4666430249).cancerv3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Switcher V4",
+		Source = [=[
+			require(4639995976).v4(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Syrian Soldier",
+		Source = [=[
+			require(4967315171).load(%s, "test")
+		]=]
+	})
+	insert(self, {
+		Name = "TB Flamethrower",
+		Source = [=[
+			require(4483948796).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Matteo Flamethrower",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "TV",
+		Source = [=[
+			require(5408234869).c3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tall Man",
+		Source = [=[
+			require(5760006539).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tank",
+		Source = [=[
+			require(5068511197).insert(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tatrionical Fataliser",
+		Source = [=[
+			require(4702362667).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tea",
+		Source = [=[
+			require(3543575474).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Techno Fairy",
+		Source = [=[
+			require(4872735633).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Telemons's Hammer",
+		Source = [=[
+			require(4942331079).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Terraria Sword",
+		Source = [=[
+			require(5185317856).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tesseract",
+		Source = [=[
+			require(4611972434).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Thanos Glove",
+		Source = [=[
+			require(7714457940).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The Amulet",
+		Source = [=[
+			require(5813871571).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The Ancient Voodoo Child",
+		Source = [=[
+			require(6243450493).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The Hand",
+		Source = [=[
+			require(3095760045):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The Holy Vaccum",
+		Source = [=[
+			require(4932480712).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The Hotline",
+		Source = [=[
+			require(5813879549).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The Murderer",
+		Source = [=[
+			require(5122252940)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Thomas The Tank Engine",
+		Source = [=[
+			require(4702393505).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Thug Skeleton",
+		Source = [=[
+			require(5199565192).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Toxi",
+		Source = [=[
+			require(4766340057).ww(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Turbolizer?",
+		Source = [=[
+			require(6042884042).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Turret Car",
+		Source = [=[
+			require(5185235553).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "UFO",
+		Source = [=[
+			require(5408177599).c3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ubergod",
+		Source = [=[
+			require(4666103936).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ultimate Guest",
+		Source = [=[
+			require(4952074297).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ultra Ali",
+		Source = [=[
+			require(3287961196):Fireplace(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ultra Sans",
+		Source = [=[
+			require(5191195848).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Umbra Mercenary",
+		Source = [=[
+			require(4766332788).vv(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Unknow Magic",
+		Source = [=[
+			require(4721880357):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "VRON",
+		Source = [=[
+			require(5408250642).c3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Van (Target Name)",
+		Source = [=[
+			require(7219625364).Van(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Vereus",
+		Source = [=[
+			require(4875169740).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Viankos",
+		Source = [=[
+			require(6123029966).vian(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Video Powers",
+		Source = [=[
+			require(4702362667).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Void",
+		Source = [=[
+			require(4470446746).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Void Boss",
+		Source = [=[
+			require(4769881811).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Void Boss V3",
+		Source = [=[
+			require(4175593306).Void(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Void Eye",
+		Source = [=[
+			require(4769099074).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Void Prince",
+		Source = [=[
+			require(4771194490):void(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Vortex Gaunglets",
+		Source = [=[
+			require(5030632363).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "WDY Form",
+		Source = [=[
+			require(5150834064).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Wanderer",
+		Source = [=[
+			require(5234431005).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Warden",
+		Source = [=[
+			require(4698484171).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "What Another One V2.5",
+		Source = [=[
+			require(2598638616).coolify(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "What Another One V2",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "What Another One V1",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Will Of Justice",
+		Source = [=[
+			require(5138330292).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Winter Conjurer",
+		Source = [=[
+			require(4702823533).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Wyvern",
+		Source = [=[
+			require(4661961003).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Xester",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Xester V2",
+		Source = [=[
+			require(6099241563).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Yellow Sword",
+		Source = [=[
+			require(5166648286).load(%s, "test")
+		]=]
+	})
+	insert(self, {
+		Name = "Zalgo",
+		Source = [=[
+			require(5225108665).Dark(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zamazu",
+		Source = [=[
+			require(4697880637).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zen Master",
+		Source = [=[
+			require(5072179438).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zenith BR-70",
+		Source = [=[
+			require(4590297182).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zephir",
+		Source = [=[
+			require(6099248386).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zubus Grab Knife",
+		Source = [=[
+			require(4528405939).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zythian",
+		Source = [=[
+			require(4666351790).load(%s)
+		]=]
+	})
+	counter = 1
+end
+do
+	self = module.Gears
+	insert(self, {
+		Name = "Bazooka",
+		Source = [=[
+			require(138296863027063):Bazooka(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Burger",
+		Source = [=[
+			require(12540594061).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fuse Bomb",
+		Source = [=[
+			require(8821741159).load(%s)
+		]=]
+	})
+	--insert(self, { Infected
+	--	Name = "Cheese burger Man's Tool Pack",
+	--	Source = [=[
+	--		require(12220453601).epic(%s,"epic")
+	--	]=]
+	--})
+	insert(self, {
+		Name = "Substrike",
+		Source = [=[
+			require(14775634069)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Laser Gun Rework",
+		Source = [=[
+			require(13965930567).Load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kurt's Toolpack",
+		Source = [=[
+			require(15594962243).l(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Squid Bomb",
+		Source = [=[
+			require(11838049109).squidBomb(%s, true)
+		]=]
+	})
+	insert(self, {
+		Name = "Chirunoo's Guns",
+		Source = [=[
+			require(6754149602)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Item Asylum Toolpack",
+		Source = [=[
+			require(76650675352779).item_asylum(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pootis",
+		Source = [=[
+			require(120439882094377).load(%s, 72, 73, 74)
+		]=]
+	})
+	insert(self, {
+		Name = "Lixue's Melees",
+		Source = [=[
+			require(15107197585).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lixue's Guns",
+		Source = [=[
+			require(15017421105).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "C4",
+		Source = [=[
+			require(6282803219)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Simple Guns",
+		Source = [=[
+			require(79882138921824).Tool(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mustard Gas",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gear Force V4",
+		Source = [=[
+			require(17670495828).force(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gear Force V2",
+		Source = [=[
+			require(17411184008).periastron(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spawn Turret Tool",
+		Source = [=[
+			require(18777807067)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Magic Tools",
+		Source = [=[
+			require(18654257444).RAroblox(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Combat Tool",
+		Source = [=[
+			require(15627085040).RAroblox(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sword Tools",
+		Source = [=[
+			require(18608026480).RAroblox(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "RoBio Tools",
+		Source = [=[
+			require(17561838142).robio(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Minecraft Mobs Spawner",
+		Source = [=[
+			require(6339079111).mobspawner(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Periastrons",
+		Source = [=[
+			require(4207280012).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Stamper",
+		Source = [=[
+			require(7137201642)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Volcanic's Guns",
+		Source = [=[
+			require(4741518800).Guns(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Baseball Bat V5",
+		Source = [=[
+			require(4559977647).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Death Note",
+		Source = [=[
+			require(14934726909)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Holy Wrench",
+		Source = [=[
+			require(14185868475)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Holy Hand Grenade V2",
+		Source = [=[
+			require(8100059698).hulio(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Holy Hand Grenade V1",
+		Source = [=[
+			require(14185660819)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mystic Tools",
+		Source = [=[
+			require(11371945115).thisbacon(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Airstrike Tools",
+		Source = [=[
+			require(11670894308).Strafe(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gravity Hammer",
+		Source = [=[
+			require(12012115295).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Constraint Tools",
+		Source = [=[
+			require(7518778955).ConstraintTools(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mega Tool Pack",
+		Source = [=[
+			require(6331037750)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lighting Cannon Tools",
+		Source = [=[
+			require(6866634166).LcTools(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rocket Launcher",
+		Source = [=[
+			require(5367543029):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Grenade Launcher",
+		Source = [=[
+			require(10750345558)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Bat",
+		Source = [=[
+			require(5089563717).bat(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Throwables",
+		Source = [=[
+			require(6897672864).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gears 1",
+		Source = [=[
+			require(10427186558).Owner(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gears 2",
+		Source = [=[
+			require(10020427617).ItemAsylum(%s, "ItemAsylum")
+		]=]
+	})
+	insert(self, {
+		Name = "Draw",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Simple Draw",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Noob Bat",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Super Hungry Mcnoobington",
+		Source = [=[
+			require(74444736936643)(%s, %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tool Gun",
+		Source = [=[
+			require(14108404712).mingebag(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Oilsauce Remote",
+		Source = [=[
+			require(14175027633)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 1",
+		Source = [=[
+			require(10559638407).RandomStuff(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 2",
+		Source = [=[
+			require(13235808560).epic(%s, "epic")
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 3",
+		Source = [=[
+			require(9951078969).item(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 4",
+		Source = [=[
+			require(12205246069).DW16(%s)
+		]=]
+	})
+	--insert(self, { Infected
+	--	Name = "Random Items 5",
+	--	Source = [=[
+	--		require(12220453601).epic(%s, "epic")
+	--	]=]
+	--})
+	insert(self, {
+		Name = "Random Items 6",
+		Source = [=[
+			require(6795333966).enableWeapons(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 7",
+		Source = [=[
+			require(6653228796).ToolPack(%s, "loadtools")
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 8",
+		Source = [=[
+			require(6440220291).tools(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 9",
+		Source = [=[
+			require(6727030812).Fun(%s, "Fun")
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 10",
+		Source = [=[
+			require(8708691885):myfirstscriptthatcankilllol(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 11",
+		Source = [=[
+			require(8196198575):myfirstscriptthatcankilllol(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 12",
+		Source = [=[
+			require(8867296078):myfirstscriptthatcankilllol(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 13",
+		Source = [=[
+			require(8953816776):myfirstscriptthatcankilllol(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 14",
+		Source = [=[
+			require(9547789710):myfirstscriptthatcankilllol(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 15",
+		Source = [=[
+			require(6331037750)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 16",
+		Source = [=[
+			require(5962219408).toolpack(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 17",
+		Source = [=[
+			require(14588963760).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 18",
+		Source = [=[
+			require(6543347275).death(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 19",
+		Source = [=[
+			require(6283496735).LLTP(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 20",
+		Source = [=[
+			require(6426631985).memes(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 21",
+		Source = [=[
+			require(9644532145).meme(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 22",
+		Source = [=[
+			require(10051684510).tool(%s, "M")
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 23",
+		Source = [=[
+			require(13995327574).jonnysito(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 24",
+		Source = [=[
+			require(13444415037).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Items 25",
+		Source = [=[
+			require(11194440668).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "100+ Tools",
+		Source = [=[
+			require(4888483885).ok(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fat's Toolpack V3",
+		Source = [=[
+			require(5944298027).FatToolsV3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fesh Tools",
+		Source = [=[
+			require(6206825735):FeshPowers(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kick Tool",
+		Source = [=[
+			require(4979799641).kicktool(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kostik's Toolpack",
+		Source = [=[
+			require(5358645479).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mini Toolpack",
+		Source = [=[
+			require(4785400138).aWeSomEtOOls(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tools From Scripts",
+		Source = [=[
+			require(6182987785).all(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Xander's Toolpack",
+		Source = [=[
+			require(5888706621).eliza(%s, "eliza")
+		]=]
+	})
+	insert(self, {
+		Name = "Xander's Toolpack Edit",
+		Source = [=[
+			require(5942400706).no(%s, "no")
+		]=]
+	})
+	insert(self, {
+		Name = "Zero Tools",
+		Source = [=[
+			require(6211426765)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zero Tools V2",
+		Source = [=[
+			require(6318891158)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lex's Tools",
+		Source = [=[
+			require(15776487598)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Carbon Gun Engine",
+		Source = [=[
+			require(15980234542)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spearhead Gun Engine",
+		Source = [=[
+			require(71372914490059)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Alpha Gun Engine",
+		Source = [=[
+			require(101937604254227)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sealio V2.1 Guns",
+		Source = [=[
+			require(85641071395989)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sealio V2 Guns",
+		Source = [=[
+			require(4882848368)(%s, "BEANMANBEANMAN")
+		]=]
+	})
+	insert(self, {
+		Name = "Sealio V1 Guns",
+		Source = [=[
+			require(14068914753)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rare Tool Pack 2",
+		Source = [=[
+			require(7125793570).no(%s, "no")
+		]=]
+	})
+	insert(self, {
+		Name = "ANOTHER TOOLPACK!",
+		Source = [=[
+			require(11413899620).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Old Toolpack",
+		Source = [=[
+			require(10216347838).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Tools V2",
+		Source = [=[
+			require(11308206793).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Tools 1",
+		Source = [=[
+			require(10027645647).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Tools 2",
+		Source = [=[
+			require(7262511872).pooperbrian(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Tools 3",
+		Source = [=[
+			require(9429265828).CatToolsUwUOwOUwUOwO_no_balls_huh(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Simple Tool Gun",
+		Source = [=[
+			require(7356751292).gmod(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tool's Pack V1",
+		Source = [=[
+			require(9430201328)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "ZerX's tools",
+		Source = [=[
+			require(10456431522)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "teleport tool",
+		Source = [=[
+			require(11093578290).Get(%s, "gab_teleport")
+		]=]
+	})
+	insert(self, {
+		Name = "whiplash tool",
+		Source = [=[
+			require(11093578290).Get(%s, "Whiplash")
+		]=]
+	})
+	insert(self, {
+		Name = "wpnxe tools REAL",
+		Source = [=[
+			require(9971661842):wpnxe(%s)
+		]=]
+	})
+	counter = 1
+end
+do
+	self = module.Hubs
+	insert(self, {
+		Name = "Neutron Hub",
+		Source = [=[
+			require(77167235293344)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Paradise Utg",
+		Source = [=[
+			require(5179697714).ok(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Colorblind Hub",
+		Source = [=[
+			require(5172141993):CSH(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mlem Hub",
+		Source = [=[
+			require(131042845058703)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Elite Hub",
+		Source = [=[
+			require(8150590274).EliteHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Devon V7",
+		Source = [=[
+			require(108898405688262).DevonV7(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mid's Hub V4",
+		Source = [=[
+			require(15502618907)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mid's Hub V3",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			if player then
+				require(12382299479).load(%s)
+				local playerGui = player:FindFirstChildOfClass("PlayerGui")
+				if playerGui then
+					local screenGui: ScreenGui? = playerGui:WaitForChild("something", 10)
+					if screenGui then
+						local whitelist: GuiObject? = screenGui:WaitForChild("whitelist", 10)
+						local athing: GuiObject? = screenGui:WaitForChild("athing", 10)
+						if whitelist then
+							whitelist:Destroy()
+						end
+						if athing then
+							athing.Visible = true
+						end
+					end
+				end
+			end
+		]=]
+	})
+	insert(self, {
+		Name = "Opfinality",
+		Source = [=[
+			require(4956167032).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Project Sonic",
+		Source = [=[
+			require(5579715958).Sonic(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Greenishdino's Gui",
+		Source = [=[
+			require(13254058069):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Exser V2",
+		Source = [=[
+			require(10868847330):pls(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fragment Gui",
+		Source = [=[
+			require(6834582297).fragment(%s, false)
+		]=]
+	})
+	insert(self, {
+		Name = "Bodyguard Gui",
+		Source = [=[
+			require(11172873454).RMIA(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Reuploaded Mid's Hub V3",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			if player then
+				require(12382299479).load(%s)
+				local playerGui = player:FindFirstChildOfClass("PlayerGui")
+				if playerGui then
+					local screenGui = playerGui:WaitForChild("something", 10)
+					if screenGui then
+						local whitelist = playerGui:FindFirstChild("whitelist") :: GuiObject?
+						local athing = playerGui:FindFirstChild("athing") :: GuiObject?
+						if whitelist then
+							whitelist:Destroy()
+						end
+						if athing then
+							athing.Visible = true
+						end
+					end
+				end
+			end
+		]=]
+	})
+	insert(self, {
+		Name = "Poop Tools V2",
+		Source = [=[
+			require(16052382566).PoopToolsV2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nexus Hub",
+		Source = [=[
+			require(15987829426)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Builder X Hub",
+		Source = [=[
+			require(14619035700).BX(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hoarder Gui",
+		Source = [=[
+			require(5028947792).Lmao(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ultimate Trolling Gui Epix",
+		Source = [=[
+			require(5109930473).Boss(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Jade Loader Hub V2",
+		Source = [=[
+			require(12898696957)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Vpusta NPC Hub",
+		Source = [=[
+			require(13682455765).RAroblox(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Earthy Hub",
+		Source = [=[
+			require(6289482937):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Project Scripted V2",
+		Source = [=[
+			require(6274987259).v2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "RC7 2021",
+		Source = [=[
+			require(6234685766)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ultimate Van Gui",
+		Source = [=[
+			require(0x31c316ccc)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Immortal's Gui",
+		Source = [=[
+			require(6733698616):Immortal(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Earthy's Hub V2",
+		Source = [=[
+			require(5282751219):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Code Hub",
+		Source = [=[
+			require(4781273884).CODE(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Desclusion Hub",
+		Source = [=[
+			require(8066591400)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Anime Hub V2.5",
+		Source = [=[
+			require(13875044663)["AnimeHubV2.5"](%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Adiontware",
+		Source = [=[
+			require(6661367406).Adiontware(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Franks Hub",
+		Source = [=[
+			require(5504009971):FranksHub("Frank", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Franks Hub 2",
+		Source = [=[
+			require(5522806722):FranksHub("Frank", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rainbow Hub",
+		Source = [=[
+			require(5818052069):RainbowHub("Rainbow", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Script Hub V3",
+		Source = [=[
+			require(5320879116).ScriptHubV3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spring Hub V3",
+		Source = [=[
+			require(5687081949).SpringHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Leaker X",
+		Source = [=[
+			require(5637767133).LeakerX(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Megumin Hub",
+		Source = [=[
+			require(6665978670).Loser(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Glitch Hub V2",
+		Source = [=[
+			require(5313494627).Leak(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Project Scripted Edit",
+		Source = [=[
+			require(6725297744):Scripted(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Jojo's Bizzare Gui",
+		Source = [=[
+			require(7782559495).jojo(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dreaming Gui",
+		Source = [=[
+			require(3638246800).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "AlexPlays Hub",
+		Source = [=[
+			require(7344992580):alexplaysgui(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Foldzx4 Hub",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			if player then
+				require(7329498718):XD(%s)
+				local playerGui = player:FindFirstChildOfClass("PlayerGui")
+				if playerGui then
+					local screenGui = playerGui:WaitForChild("Foldzx4Hub", 10) :: ScreenGui?
+					if screenGui then
+						local keyFrame = screenGui:WaitForChild("KeyFrame", 10) :: Frame?
+						if keyFrame then
+							local key = keyFrame:WaitForChild("Key", 10) :: TextBox?
+							if key then
+								key.Text = "arAimSp26tDU9HddwyGJ"
+							end
+						end
+					end
+				end
+			end
+		]=]
+	})
+	insert(self, {
+		Name = "Mlem Gui",
+		Source = [=[
+			require(6710125107).mlem(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "No BL Gui",
+		Source = [=[
+			require(4857508756).noblgui(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lightning Cannon Gui",
+		Source = [=[
+			require(1071722458).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Vine GUI",
+		Source = [=[
+			require(6673860359).itsmyfault(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kaspers Hub V3",
+		Source = [=[
+			require(6089562912).tortillaload(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kaspers Trolling Gui V2",
+		Source = [=[
+			require(6414405864).KUTG(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kaspers Hub V1.5",
+		Source = [=[
+			require(5665100502).Kofu(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kaspers Trolling Gui 500 Edition",
+		Source = [=[
+			require(5152037495).holyshitthisissorarepleasedontfuckingleak(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kaspers Hub OSC",
+		Source = [=[
+			require(5552065204).Robrac2washereholy(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kaspers Hub V2",
+		Source = [=[
+			require(5716279884).hewo(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kaspers Trolling Gui V1",
+		Source = [=[
+			require(5066549975):Haii(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kaspers Stuff V1",
+		Source = [=[
+			require(4882817184).no(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kaspers Hub V2 Edit",
+		Source = [=[
+			require(5711722755).KaspersHubV2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kaspers Stuff V2",
+		Source = [=[
+			require(4969569532).k2(%s)
+			require(7219625364):Load(%s, "KSV2")
+		]=]
+	})
+	insert(self, {
+		Name = "Bubbyjo's Private GUI",
+		Source = [=[
+			require(5062815043):bubbyjoprivate(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Good GUI V4",
+		Source = [=[
+			require(6067273022).OMG_OP(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Expination GUI",
+		Source = [=[
+			require(6050789055)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Banisher GUI",
+		Source = [=[
+			require(5342180328).AlrightAlrightYouCaughtMeSimpingForPokimaneButH0wWillThatHelpYouG0OdSir(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "B E A T S Gui",
+		Source = [=[
+			require(6025181099).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Beans Gui",
+		Source = [=[
+			require(4649145907).oCAG(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Black Man Gui",
+		Source = [=[
+			require(4798589756):UTG(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Control Gui",
+		Source = [=[
+			require(4773518229).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dysphoria Hub",
+		Source = [=[
+			require(4055186486).SSGUI(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gear Gui",
+		Source = [=[
+			require(4599521060).FT(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Glitcher Gui (Have UXI Glitcher)",
+		Source = [=[
+			require(4844085867).GL(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hentai Lovers Gui",
+		Source = [=[
+			require(5346235551).B1847(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Impatientz Trolling Gui",
+		Source = [=[
+			require(6253491540):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kick Gui",
+		Source = [=[
+			require(4694654493).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kidnap Gui",
+		Source = [=[
+			require(5121582789).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mod Gui",
+		Source = [=[
+			require(4978229427):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Player Size Gui",
+		Source = [=[
+			require(5194254117).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rainbowitz Gui",
+		Source = [=[
+			require(3767489482).rainbowitz(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ultimate Gui X",
+		Source = [=[
+			require(6453099059).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Skidded Bible Hub",
+		Source = [=[
+			require(7604637696):SKID(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Reain Hub",
+		Source = [=[
+			require(8002661223).Gamers(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Shorts Hub",
+		Source = [=[
+			require(6339740330).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Adminus Hub",
+		Source = [=[
+			require(7910750147).Adminus(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Future Hub",
+		Source = [=[
+			require(7955684705).Future(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Geacron Hub",
+		Source = [=[
+			require(7823892084).GC(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dark Op Hub",
+		Source = [=[
+			require(7202959838).Slient(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ching Hub",
+		Source = [=[
+			require(5169487421).skidded(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "FMG Hub",
+		Source = [=[
+			require(5845992226).R0FL(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fatass Hub",
+		Source = [=[
+			require(6868237150)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Master Hub V2",
+		Source = [=[
+			require(6358863089).MarcoX(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "OMG Hub V2",
+		Source = [=[
+			require(6994028937).omg_hub_v2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Poo Pee Stinky Hub",
+		Source = [=[
+			require(6440873140).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "The Community Hub",
+		Source = [=[
+			require(4743316233):C0mmunity(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Wary's Hub Edit 1",
+		Source = [=[
+			require(6889197456)["????????????????????????????????????????????????????????????????????????????????????????????????????"](
+				%s
+			)
+		]=]
+	})
+	insert(self, {
+		Name = "SS Hub Detector",
+		Source = [=[
+			require(7459894071).Detect(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Domain X Hub",
+		Source = [=[
+			require(7625405003).DomainX(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sans_GBoard Hub Remake",
+		Source = [=[
+			require(7265631746):SGHR(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "BTT Hub",
+		Source = [=[
+			require(require(13362490517).get([[sad9)*9h2r38e]], [[#&73gduc33t3Y]])).LoadMain(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Gregorian Hub V2",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			if player then
+				require(6888054758)(player)
+			end
+		]=]
+	})
+	insert(self, {
+		Name = "Gregorian Hub V3",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			if player then
+				require(7163258794)(player)
+			end
+		]=]
+	})
+	insert(self, {
+		Name = "SixHax Hub",
+		Source = [=[
+			require(7506278997).OfficialTrirSkiddedScript(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Star Hub",
+		Source = [=[
+			require(7459624352).OfficialTrirSkiddedScript(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Not Rare Hub",
+		Source = [=[
+			require(7459550515).OfficialTrirSkiddedScript(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Explode Hub",
+		Source = [=[
+			require(7361396142):Explodehub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Trollware Hub",
+		Source = [=[
+			require(0x1A232BA8A).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lazy SS Hub",
+		Source = [=[
+			require(7933376386):LazySS(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "XTress Hub",
+		Source = [=[
+			require(7166565728)():XTress(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lots o Guns",
+		Source = [=[
+			require(7263075258).cool(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nemo Hub",
+		Source = [=[
+			require(7343001332):NHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Best Hub",
+		Source = [=[
+			require(4634558715)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fat Hub",
+		Source = [=[
+			require(7162002057):fathub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Novo Hub",
+		Source = [=[
+			require(7153158314).Novo(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tricky Hub",
+		Source = [=[
+			require(7163392465).trickyass(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kars Hub",
+		Source = [=[
+			require(7162101078).stopleakinguskid(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Falcon Hub",
+		Source = [=[
+			require(7146543674).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hub SS",
+		Source = [=[
+			require(7142057043).hubssontop(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "EFI Hub",
+		Source = [=[
+			require(7163156979):EngineersUTG(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "PPSH Hub",
+		Source = [=[
+			require(6440873140).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Corn Pupper Hub",
+		Source = [=[
+			require(6357616856).cornpupperisthebest(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Eleatra Hub",
+		Source = [=[
+			require(6431039589).loololol(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Noob Hub",
+		Source = [=[
+			require(6200893021).AAA(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Godcat Hub",
+		Source = [=[
+			require(5970185601):oof(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Boss Hub V2",
+		Source = [=[
+			require(5923659964)(6500562272)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sun Hub V2",
+		Source = [=[
+			require(6506138172).SunHubRelauch(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Bizie Hub",
+		Source = [=[
+			require(6293966091).Sex(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rekek Hub",
+		Source = [=[
+			require(6989483616).kek(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Paint Hub",
+		Source = [=[
+			require(6993991648).loadpainthub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sans_GBoard Hub",
+		Source = [=[
+			require(7252112522):XD(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Progod Hub 2",
+		Source = [=[
+			require(6988334446):progod995555_Hub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Progod Hub 3",
+		Source = [=[
+			require(6988369913):progod995555_Hub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Calamaty Hub V3",
+		Source = [=[
+			require(7593715162).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Calamaty Hub V2",
+		Source = [=[
+			if not localizationService:FindFirstChild("Jetray#4509") then
+				local identifier = Instance.new("Folder")
+				identifier.Name = "Jetray#4509"
+				identifier.Parent = localizationService
+			end
+			require(6811251535).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Calamaty Hub V1",
+		Source = [=[
+			local identifier = localizationService:FindFirstChild("Jetray#4509")
+			if identifier then
+				identifier:Destroy()
+			end
+			require(6945981431).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Andiels Hub",
+		Source = [=[
+			require(6607479098).Op(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "LoolololsHub V2",
+		Source = [=[
+			require(7173076750).JKeepsayslololoolisaretard(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Horny Hub",
+		Source = [=[
+			require(6911122724):Horny(%s, "IsHorny")
+		]=]
+	})
+	insert(self, {
+		Name = "Excellant Bizzare Hub",
+		Source = [=[
+			require(6873234316).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Retro Hub V2",
+		Source = [=[
+			require(6607879154).v2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Shark Hub V2",
+		Source = [=[
+			require(6901058035).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "LoolololsHub V1",
+		Source = [=[
+			require(5990231241).LoolololsHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Astro Hub V2",
+		Source = [=[
+			require(6783692823).load(%s)
+			task.defer(require(7219625364).Load, require(7219625364), %s, "ASTRO")
+		]=]
+	})
+	insert(self, {
+		Name = "Goner Hub",
+		Source = [=[
+			require(5954678096)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "W/3 Hub",
+		Source = [=[
+			require(6825535011)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zanithony Hub",
+		Source = [=[
+			require(6820500513).AlakazamX781325(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Vascepa Hub",
+		Source = [=[
+			require(6009547419).Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ben's Hub",
+		Source = [=[
+			require(5152175374).BIGBEN(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zalgo Hub V3",
+		Source = [=[
+			require(5624256033).zb(%s)
+			task.delay(1, require(7219625364).Load, require(7219625364), %s, "ZALGO")
+		]=]
+	})
+	insert(self, {
+		Name = "Free Scripts Hub V1",
+		Source = [=[
+			require(6723530463).Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Undetected Hub V2 Normal",
+		Source = [=[
+			require(5673170715).Leak(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Anime Hub V1",
+		Source = [=[
+			require(6778836624).Anime(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Orange Hub",
+		Source = [=[
+			require(6436920130).Orange(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hacer Hub",
+		Source = [=[
+			require(6505859516).HacerHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Orange Juice Hub",
+		Source = [=[
+			require(5518717049).give(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Primus Hub",
+		Source = [=[
+			require(5371958348).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nono Hub",
+		Source = [=[
+			require(4616624781).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fallens Hub",
+		Source = [=[
+			require(6572214439).leak(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rose Hub",
+		Source = [=[
+			require(6310893908).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Scepters Hub",
+		Source = [=[
+			require(7219625364):Load(%s, "SCEPT")
+			task.defer(require(5458816038).load, "adamtomas11")
+		]=]
+	})
+	insert(self, {
+		Name = "qb6ScriptHub",
+		Source = [=[
+			require(4749329817):qb6ScriptHub2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Eltrey Hub",
+		Source = [=[
+			require(6660023679).Eltrey(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "CK's Tool Hub",
+		Source = [=[
+			require(6741438401).CK(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cat Hub",
+		Source = [=[
+			require(4889580993).unikitty(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ty Hub V1",
+		Source = [=[
+			require(5919418431).hub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ty Hub V2",
+		Source = [=[
+			require(6319902286).V2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Corrupt Hub",
+		Source = [=[
+			require(6239141008).e(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "ZonerHub Remake",
+		Source = [=[
+			require(5955257532):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "NotGods Hub",
+		Source = [=[
+			require(6242659651):NGHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lits Hub",
+		Source = [=[
+			require(6653579134).lits_Script_hub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Skid Beater V1 Hub",
+		Source = [=[
+			require(6373119037).skid(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Afteline SS",
+		Source = [=[
+			require(6405615921).AFTELINEHUB(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "SNAKE HUB",
+		Source = [=[
+			require(6543143914).SnakeHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Solitude Hub",
+		Source = [=[
+			require(6290222193).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "MAGA Hub",
+		Source = [=[
+			require(7219625364):Load(%s, "MAGA")
+			task.defer(require(6650976983), "Bypasser1")
+		]=]
+	})
+	insert(self, {
+		Name = "Dababy Hub",
+		Source = [=[
+			require(6550641244)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Jimo Hub",
+		Source = [=[
+			require(5742138267).Jimmy_Giovannas_burgers(%s)
+			require(7219625364):Load(%s, "Jimo")
+		]=]
+	})
+	insert(self, {
+		Name = "Doki Doki Hub",
+		Source = [=[
+			require(5662351054):DokiDoki("DokiDoki", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ghost Hub",
+		Source = [=[
+			require(5135137824).GhostHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "SS Hub 1",
+		Source = [=[
+			require(4959057351).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Salvation Hub",
+		Source = [=[
+			require(6327292058).Salvation(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Undertale HUB",
+		Source = [=[
+			require(5778027005).underman(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pizza HUB",
+		Source = [=[
+			require(5049996741).pizza(%s, "V1")
+		]=]
+	})
+	insert(self, {
+		Name = "Wary Hub",
+		Source = [=[
+			require(7219625364):Load(%s, "WARY")
+			task.defer(require(7064810088).Wary, "WaryRGMCA5")
+		]=]
+	})
+	insert(self, {
+		Name = "3XPL Hub",
+		Source = [=[
+			require(6360620786).get(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Trolli Hub",
+		Source = [=[
+			require(4815598242).Trolli(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Asylum Hub",
+		Source = [=[
+			require(4992512410):Asylumgotskidded(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Avry Hub",
+		Source = [=[
+			require(5580599015).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Boss Hub",
+		Source = [=[
+			require(4934814822).Boss(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cyz Hub",
+		Source = [=[
+			require(5669430537).cyzhub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "DVSG Hub",
+		Source = [=[
+			require(5916076617).dvsg(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dysphoria Hub",
+		Source = [=[
+			require(4055186486).SSGUI(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Exoliner Hub",
+		Source = [=[
+			require(5610583050).EXOHUB(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Fire SS Hub",
+		Source = [=[
+			require(5095430548):load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Glitch Hub",
+		Source = [=[
+			require(5487274946).GLITCHED(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Glitcher Hub",
+		Source = [=[
+			require(5814695361).Glitcher(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Hexine Hub",
+		Source = [=[
+			require(5419240318).PraiseSkidGod(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Homebrew Hub",
+		Source = [=[
+			require(5623958981).homebrew(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "John Doe Hub",
+		Source = [=[
+			require(6292973718).SkidHubHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "John Doe Hub V2",
+		Source = [=[
+			require(6761500599).S.T.R.A.N.G.E.R(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kaks hub",
+		Source = [=[
+			require(5868025435).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kickisher Hub Edit",
+		Source = [=[
+			require(5372237895).awdhawjdhajdhadhadddddwdwdwdwdwdwwdwddwwddw(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lamonica Hub",
+		Source = [=[
+			require(6033027808).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Linori Hub",
+		Source = [=[
+			require(5466852956).eliza(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Neko Hub",
+		Source = [=[
+			require(6125142937).NekoHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nekoholic Hub",
+		Source = [=[
+			require(5814820527).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Nemesis Hub",
+		Source = [=[
+			require(5633539945):adrian(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "PikaX Hub",
+		Source = [=[
+			require(4813227802)({ %s })
+		]=]
+	})
+	insert(self, {
+		Name = "Privote Hub",
+		Source = [=[
+			require(5657179307).Privote(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Retro Hub",
+		Source = [=[
+			require(6292814831).SkidHubHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Roff Hub",
+		Source = [=[
+			require(5681948486).roffhubisthebest(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sakura Hub",
+		Source = [=[
+			require(6292875055).SkidHubHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Satan Hub Edit",
+		Source = [=[
+			require(5111129327).SatanHUBEDIT(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Skidded Hub",
+		Source = [=[
+			require(5980039667).Skidded(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sonic Hub",
+		Source = [=[
+			require(5352721272):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spaghetti Hub",
+		Source = [=[
+			require(5121570975).SpaghettiHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spong Hub",
+		Source = [=[
+			require(5203976741).spong(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Trir Hub",
+		Source = [=[
+			require(5823090050).TrirHubOP(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ultra Hub V2",
+		Source = [=[
+			require(5275752166).ULTRAV2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Under Hub",
+		Source = [=[
+			require(6103193016).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Undetected Hub",
+		Source = [=[
+			require(14125895412).SkidHubHub(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Undetected Hub V2 Premium",
+		Source = [=[
+			require(5001982403).undetected(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Unspeakable's Hub",
+		Source = [=[
+			require(35 * 2271.8).hello(%s, "antgame11iscool")
+		]=]
+	})
+	insert(self, {
+		Name = "Vanta X Hub",
+		Source = [=[
+			require(6275245987).VantaX(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zalgo Hub",
+		Source = [=[
+			require(5422891468).zal(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lightning Cannon UTG",
+		Source = [=[
+			require(1071722458).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lien's UTG",
+		Source = [=[
+			require(5229269080).cool(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "UTG Dark Mode",
+		Source = [=[
+			require(6123915291).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ants UTG V6",
+		Source = [=[
+			require(6133900151).UTG(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ants UTG V5",
+		Source = [=[
+			require(5128274968).GetAntsUtgV5(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ants UTG V4",
+		Source = [=[
+			require(4593936027).oof(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ants UTG V3",
+		Source = [=[
+			require(5178055258).ant(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ants UTG V2",
+		Source = [=[
+			require(5752573097).AntsUtgV2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ants UTG V1",
+		Source = [=[
+			require(4965486193).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Christmas Utg",
+		Source = [=[
+			require(6551277795)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Godspawns Utg",
+		Source = [=[
+			require(5146396793).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Pink UTG",
+		Source = [=[
+			require(5272695549).pinkutg(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Waffle Utg",
+		Source = [=[
+			require(4888348180):Waffl7SSCracked(%s)
+		]=]
+	})
+	counter = 1
+end
+do
+	self = module.Maps
+	insert(self, {
+		Name = "House",
+		Source = [=[
+			require(16957867504).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Brookhaven Map",
+		Source = [=[
+			require(110191289672557).brookhaven(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "GMOD Map",
+		Source = [=[
+			require(11728911814).map()
+		]=]
+	})
+	insert(self, {
+		Name = "KFC Restaurant",
+		Source = [=[
+			require(3615713971).load()
+		]=]
+	})
+	insert(self, {
+		Name = "Breaking Bad",
+		Source = [=[
+			require(17754541763).lab()
+		]=]
+	})
+	insert(self, {
+		Name = "Doomspire",
+		Source = [=[
+			require(17526951723)
+		]=]
+	})
+	insert(self, {
+		Name = "McDonalds",
+		Source = [=[
+			require(15855797879)
+		]=]
+	})
+	insert(self, {
+		Name = "Thiccdonalds",
+		Source = [=[
+			require(5244657610).Thiccc(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Baldi School",
+		Source = [=[
+			require(6058180303).school(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Escape Room",
+		Source = [=[
+			require(9442729068).escaperoom(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Alien Planet",
+		Source = [=[
+			require(8063350323).daplanet(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Arab Tomfoolery",
+		Source = [=[
+			require(11497847642).map(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tardis",
+		Source = [=[
+			require(5416097039).TARDISDelta(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Allahu Akbar",
+		Source = [=[
+			require(3400876685).lol(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mountain Airbnb",
+		Source = [=[
+			require(7993365051).CLoad()
+		]=]
+	})
+	insert(self, {
+		Name = "Park",
+		Source = [=[
+			require(14645048422).load()
+		]=]
+	})
+	insert(self, {
+		Name = "Some Battle Map",
+		Source = [=[
+			require(9839386252)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Twin Towers",
+		Source = [=[
+			require(13536836982).TWINTOWER(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ohio V2",
+		Source = [=[
+			require(14288620360).ohiov2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Battle Arena",
+		Source = [=[
+			require(10037552250).ced(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spookey Map",
+		Source = [=[
+			require(7682935289).DemoThings(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Zombie Map",
+		Source = [=[
+			require(12653566767).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Crossroads Violence",
+		Source = [=[
+			require(13190797313)()
+		]=]
+	})
+	insert(self, {
+		Name = "Ultmate Driving",
+		Source = [=[
+			require(14679148125)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Random Map",
+		Source = [=[
+			require(3883373666).celebrate_for_xio()
+		]=]
+	})
+	insert(self, {
+		Name = "Natural Disaster Survival",
+		Source = [=[
+			require(14704225060).nds(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Clockwork Arena",
+		Source = [=[
+			require(13887518057)()
+		]=]
+	})
+	insert(self, {
+		Name = "Quantom Science Lab",
+		Source = [=[
+			require(7737379602).map()
+		]=]
+	})
+	insert(self, {
+		Name = "Check It Maze",
+		Source = [=[
+			require(7232315561).loadmap()
+		]=]
+	})
+	insert(self, {
+		Name = "Paintball Field",
+		Source = [=[
+			require(3155384115).loadmap()
+		]=]
+	})
+	insert(self, {
+		Name = "Clown Map",
+		Source = [=[
+			require(5193810610).loadmap()
+		]=]
+	})
+	insert(self, {
+		Name = "Dungeon Map",
+		Source = [=[
+			require(4081024299).loadmap()
+		]=]
+	})
+	insert(self, {
+		Name = "Guest House Map",
+		Source = [=[
+			require(4063168815).loadmap()
+		]=]
+	})
+	insert(self, {
+		Name = "Tantive Space Map",
+		Source = [=[
+			require(4081020916).loadmap()
+		]=]
+	})
+	insert(self, {
+		Name = "Sewers Map",
+		Source = [=[
+			require(4109315506).loadmap()
+		]=]
+	})
+	insert(self, {
+		Name = "Mysterious Castle Map",
+		Source = [=[
+			require(4064253291).loadmap()
+		]=]
+	})
+	insert(self, {
+		Name = "CS:GO Office Map",
+		Source = [=[
+			require(3155301605).loadmap()
+		]=]
+	})
+	insert(self, {
+		Name = "Walmart Map",
+		Source = [=[
+			require(6763551855).map()
+		]=]
+	})
+	insert(self, {
+		Name = "Prision Life Map",
+		Source = [=[
+			require(4448395290):_Users_wedon_AppData_Local_Roblox_Versions_version()
+		]=]
+	})
+	insert(self, {
+		Name = "FNAF Map",
+		Source = [=[
+			require(12070820190).fnaf1()
+		]=]
+	})
+	insert(self, {
+		Name = "Realistic Nature Map",
+		Source = [=[
+			require(6877548743)(false)
+		]=]
+	})
+	insert(self, {
+		Name = "Ohio Map",
+		Source = [=[
+			require(12015898055).ohio_place(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "2018 B Core Map",
+		Source = [=[
+			require(13951520080)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Drive To A Pizzeria V.2 Map",
+		Source = [=[
+			require(10998591046).pizzadrift()
+		]=]
+	})
+	insert(self, {
+		Name = "Doors Map",
+		Source = [=[
+			require(14180776090).map()
+		]=]
+	})
+	counter = 1
+end
+do
+	self = module.Guns
+	insert(self, {
+		Name = "Zenit AS VAL",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Zenit AS VAL")
+		]=]
+	})
+	insert(self, {
+		Name = ".357 Magnum",
+		Source = [=[
+			require(134012448849646).GetGun(%s, ".357 Magnum")
+		]=]
+	})
+	insert(self, {
+		Name = ".44 Magnum",
+		Source = [=[
+			require(134012448849646).GetGun(%s, ".44 Magnum")
+		]=]
+	})
+	insert(self, {
+		Name = "590 Mariner",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "590 Mariner")
+		]=]
+	})
+	insert(self, {
+		Name = "9mm Sword Cutlass",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "9mm Sword Cutlass")
+		]=]
+	})
+	insert(self, {
+		Name = "AA-12",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AA-12")
+		]=]
+	})
+	insert(self, {
+		Name = "AA-12 CQB",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AA-12 CQB")
+		]=]
+	})
+	insert(self, {
+		Name = "AAC Honey Badger PDW",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AAC Honey Badger PDW")
+		]=]
+	})
+	insert(self, {
+		Name = "AEK971",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AEK971")
+		]=]
+	})
+	insert(self, {
+		Name = "AK-103",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AK-103")
+		]=]
+	})
+	insert(self, {
+		Name = "AK-12",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AK-12")
+		]=]
+	})
+	insert(self, {
+		Name = "AK-12 Scoped",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AK-12 Scoped")
+		]=]
+	})
+	insert(self, {
+		Name = "AK-74u",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AK-74u")
+		]=]
+	})
+	insert(self, {
+		Name = "explode",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "explode")
+		]=]
+	})
+	insert(self, {
+		Name = "AK74",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AK74")
+		]=]
+	})
+	insert(self, {
+		Name = "AK74M",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AK74M")
+		]=]
+	})
+	insert(self, {
+		Name = "AKM",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AKM")
+		]=]
+	})
+	insert(self, {
+		Name = "AKM Scoped",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AKM Scoped")
+		]=]
+	})
+	insert(self, {
+		Name = "AN-94",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AN-94")
+		]=]
+	})
+	insert(self, {
+		Name = "AN-94 Custom",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AN-94 Custom")
+		]=]
+	})
+	insert(self, {
+		Name = "XM8",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "XM8")
+		]=]
+	})
+	insert(self, {
+		Name = "AR-15 Long Scope",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AR-15 Long Scope")
+		]=]
+	})
+	insert(self, {
+		Name = "AR-15 Short Scope",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AR-15 Short Scope")
+		]=]
+	})
+	insert(self, {
+		Name = "AS VAL",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AS VAL")
+		]=]
+	})
+	insert(self, {
+		Name = "AUG A1",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AUG A1")
+		]=]
+	})
+	insert(self, {
+		Name = "AUG A2",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AUG A2")
+		]=]
+	})
+	insert(self, {
+		Name = "AUG A3",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AUG A3")
+		]=]
+	})
+	insert(self, {
+		Name = "AWM",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AWM")
+		]=]
+	})
+	insert(self, {
+		Name = "AWP",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AWP")
+		]=]
+	})
+	insert(self, {
+		Name = "Artillery Luger",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Artillery Luger")
+		]=]
+	})
+	insert(self, {
+		Name = "Baikal MR-153",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Baikal MR-153")
+		]=]
+	})
+	insert(self, {
+		Name = "Barrett M107",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Barrett M107")
+		]=]
+	})
+	insert(self, {
+		Name = "Black Barrett M82",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Black Barrett M82")
+		]=]
+	})
+	insert(self, {
+		Name = "Bushmaster ACR",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Bushmaster ACR")
+		]=]
+	})
+	insert(self, {
+		Name = "C7A2",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "C7A2")
+		]=]
+	})
+	insert(self, {
+		Name = "C8A3",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "C8A3")
+		]=]
+	})
+	insert(self, {
+		Name = "Colt M1911",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Colt M1911")
+		]=]
+	})
+	insert(self, {
+		Name = "Colt SAA Revolver",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Colt SAA Revolver")
+		]=]
+	})
+	insert(self, {
+		Name = "DVLP SOPMOD AK",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "DVLP SOPMOD AK")
+		]=]
+	})
+	insert(self, {
+		Name = "Deagle L5",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Deagle L5")
+		]=]
+	})
+	insert(self, {
+		Name = "Desert Barrett M82",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Desert Barrett M82")
+		]=]
+	})
+	insert(self, {
+		Name = "Dragunov SVDS",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Dragunov SVDS")
+		]=]
+	})
+	insert(self, {
+		Name = "Early Type 14 Nambu",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Early Type 14 Nambu")
+		]=]
+	})
+	insert(self, {
+		Name = "FAMAS",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "FAMAS")
+		]=]
+	})
+	insert(self, {
+		Name = "FAMAS Scope",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "FAMAS Scope")
+		]=]
+	})
+	insert(self, {
+		Name = "FN FAL",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "FN FAL")
+		]=]
+	})
+	insert(self, {
+		Name = "FN FAL 50.63",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "FN FAL 50.63")
+		]=]
+	})
+	insert(self, {
+		Name = "FP-45",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "FP-45")
+		]=]
+	})
+	insert(self, {
+		Name = "Fallout 3 Reservist's Rifle",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Fallout 3 Reservist's Rifle")
+		]=]
+	})
+	insert(self, {
+		Name = "Fergo HBR-A309 Astork",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Fergo HBR-A309 Astork")
+		]=]
+	})
+	insert(self, {
+		Name = "FiveSeven",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "FiveSeven")
+		]=]
+	})
+	insert(self, {
+		Name = "G3",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "G3")
+		]=]
+	})
+	insert(self, {
+		Name = "MA5B",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MA5B")
+		]=]
+	})
+	insert(self, {
+		Name = "G36C",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "G36C")
+		]=]
+	})
+	insert(self, {
+		Name = "G36K",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "G36K")
+		]=]
+	})
+	insert(self, {
+		Name = "GROZA-1",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "GROZA-1")
+		]=]
+	})
+	insert(self, {
+		Name = "Galil",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Galil")
+		]=]
+	})
+	insert(self, {
+		Name = "Raygun Mark II",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Raygun Mark II")
+		]=]
+	})
+	insert(self, {
+		Name = "Glock 17-S",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Glock 17-S")
+		]=]
+	})
+	insert(self, {
+		Name = "Glock 18",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Glock 18")
+		]=]
+	})
+	insert(self, {
+		Name = "Glock 19",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Glock 19")
+		]=]
+	})
+	insert(self, {
+		Name = "Green Barrett M82",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Green Barrett M82")
+		]=]
+	})
+	insert(self, {
+		Name = "H&K MP5",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "H&K MP5")
+		]=]
+	})
+	insert(self, {
+		Name = "HK MP5",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "HK MP5")
+		]=]
+	})
+	insert(self, {
+		Name = "HK MP5/10",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "HK MP5/10")
+		]=]
+	})
+	insert(self, {
+		Name = "HK MP5K",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "HK MP5K")
+		]=]
+	})
+	insert(self, {
+		Name = "HK MP5SD",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "HK MP5SD")
+		]=]
+	})
+	insert(self, {
+		Name = "HK SL8",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "HK SL8")
+		]=]
+	})
+	insert(self, {
+		Name = "HK416 Comp aimpoint",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "HK416 Comp aimpoint")
+		]=]
+	})
+	insert(self, {
+		Name = "HK416A5",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "HK416A5")
+		]=]
+	})
+	insert(self, {
+		Name = "HK417",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "HK417")
+		]=]
+	})
+	insert(self, {
+		Name = "Henry Pony",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Henry Pony")
+		]=]
+	})
+	insert(self, {
+		Name = "Hk416",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Hk416")
+		]=]
+	})
+	insert(self, {
+		Name = "IWI Tavor",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "IWI Tavor")
+		]=]
+	})
+	insert(self, {
+		Name = "Ithaca M37 Stakeout",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Ithaca M37 Stakeout")
+		]=]
+	})
+	insert(self, {
+		Name = "KAC SR-16",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "KAC SR-16")
+		]=]
+	})
+	insert(self, {
+		Name = "KSG 12",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "KSG 12")
+		]=]
+	})
+	insert(self, {
+		Name = "La_Shotgun",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "La_Shotgun")
+		]=]
+	})
+	insert(self, {
+		Name = "Luger",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Luger")
+		]=]
+	})
+	insert(self, {
+		Name = "Luger P08",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Luger P08")
+		]=]
+	})
+	insert(self, {
+		Name = "Lynx CQ300",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Lynx CQ300")
+		]=]
+	})
+	insert(self, {
+		Name = "M1 Garand",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M1 Garand")
+		]=]
+	})
+	insert(self, {
+		Name = "M134",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M134")
+		]=]
+	})
+	insert(self, {
+		Name = "M134-A2",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M134-A2")
+		]=]
+	})
+	insert(self, {
+		Name = "M14 DMR",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M14 DMR")
+		]=]
+	})
+	insert(self, {
+		Name = "M16",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M16")
+		]=]
+	})
+	insert(self, {
+		Name = "M16 M203",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M16 M203")
+		]=]
+	})
+	insert(self, {
+		Name = "M16A1",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M16A1")
+		]=]
+	})
+	insert(self, {
+		Name = "M16A1G",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M16A1G")
+		]=]
+	})
+	insert(self, {
+		Name = "M16A2",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M16A2")
+		]=]
+	})
+	insert(self, {
+		Name = "M16A2/M203",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M16A2/M203")
+		]=]
+	})
+	insert(self, {
+		Name = "M16A4",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M16A4")
+		]=]
+	})
+	insert(self, {
+		Name = "M1897 Trench Gun",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M1897 Trench Gun")
+		]=]
+	})
+	insert(self, {
+		Name = "M1911A1",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M1911A1")
+		]=]
+	})
+	insert(self, {
+		Name = "M1921",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M1921")
+		]=]
+	})
+	insert(self, {
+		Name = "M1928A1 Thompson",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M1928A1 Thompson")
+		]=]
+	})
+	insert(self, {
+		Name = "M200",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M200")
+		]=]
+	})
+	insert(self, {
+		Name = "M240B",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M240B")
+		]=]
+	})
+	insert(self, {
+		Name = "M249",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M249")
+		]=]
+	})
+	insert(self, {
+		Name = "M26",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M26")
+		]=]
+	})
+	insert(self, {
+		Name = "M3 Grease Gun",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M3 Grease Gun")
+		]=]
+	})
+	insert(self, {
+		Name = "M320",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M320")
+		]=]
+	})
+	insert(self, {
+		Name = "Lightning Cannon",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Lightning Cannon")
+		]=]
+	})
+	insert(self, {
+		Name = "M4 + GL",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4 + GL")
+		]=]
+	})
+	insert(self, {
+		Name = "M4 Carbine M552",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4 Carbine M552")
+		]=]
+	})
+	insert(self, {
+		Name = "Gaster Blaster",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Gaster Blaster")
+		]=]
+	})
+	insert(self, {
+		Name = "M4 Carbine TA31RCO",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4 Carbine TA31RCO")
+		]=]
+	})
+	insert(self, {
+		Name = "M4 RAS",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4 RAS")
+		]=]
+	})
+	insert(self, {
+		Name = "M4 SOPMOD",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4 SOPMOD")
+		]=]
+	})
+	insert(self, {
+		Name = "M4 [Acog]",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4 [Acog]")
+		]=]
+	})
+	insert(self, {
+		Name = "M40A5",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M40A5")
+		]=]
+	})
+	insert(self, {
+		Name = "M416",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M416")
+		]=]
+	})
+	insert(self, {
+		Name = "Fallout 4 Gatling laser",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Fallout 4 Gatling laser")
+		]=]
+	})
+	insert(self, {
+		Name = "M4A1 Block II EXPS2",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4A1 Block II EXPS2")
+		]=]
+	})
+	insert(self, {
+		Name = "M4A1 Block II TA31RCO",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4A1 Block II TA31RCO")
+		]=]
+	})
+	insert(self, {
+		Name = "M4A1/Grip/Acog",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4A1/Grip/Acog")
+		]=]
+	})
+	insert(self, {
+		Name = "M4SD AimPoint V2",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4SD AimPoint V2")
+		]=]
+	})
+	insert(self, {
+		Name = "M60 Green",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M60 Green")
+		]=]
+	})
+	insert(self, {
+		Name = "M60 Grey",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M60 Grey")
+		]=]
+	})
+	insert(self, {
+		Name = "M60 Pink",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M60 Pink")
+		]=]
+	})
+	insert(self, {
+		Name = "M61",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M61")
+		]=]
+	})
+	insert(self, {
+		Name = "M72-LAW",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M72-LAW")
+		]=]
+	})
+	insert(self, {
+		Name = "M9",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M9")
+		]=]
+	})
+	insert(self, {
+		Name = "M9-S",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M9-S")
+		]=]
+	})
+	insert(self, {
+		Name = "M93R",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M93R")
+		]=]
+	})
+	insert(self, {
+		Name = "M98B Scoped",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M98B Scoped")
+		]=]
+	})
+	insert(self, {
+		Name = "MAC-10",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MAC-10")
+		]=]
+	})
+	insert(self, {
+		Name = "MAC-11 {S}",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MAC-11 {S}")
+		]=]
+	})
+	insert(self, {
+		Name = "MG34",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MG34")
+		]=]
+	})
+	insert(self, {
+		Name = "MG36",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MG36")
+		]=]
+	})
+	insert(self, {
+		Name = "MK11",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MK11")
+		]=]
+	})
+	insert(self, {
+		Name = "MK14 EBR",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MK14 EBR")
+		]=]
+	})
+	insert(self, {
+		Name = "MP40",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP40")
+		]=]
+	})
+	insert(self, {
+		Name = "MP43E",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP43E")
+		]=]
+	})
+	insert(self, {
+		Name = "MP44",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP44")
+		]=]
+	})
+	insert(self, {
+		Name = "MP5A3",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP5A3")
+		]=]
+	})
+	insert(self, {
+		Name = "MP5SD",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP5SD")
+		]=]
+	})
+	insert(self, {
+		Name = "MP7",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP7")
+		]=]
+	})
+	insert(self, {
+		Name = "MP7 Scoped",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP7 Scoped")
+		]=]
+	})
+	insert(self, {
+		Name = "MP7 {S}",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP7 {S}")
+		]=]
+	})
+	insert(self, {
+		Name = "MP7A1",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP7A1")
+		]=]
+	})
+	insert(self, {
+		Name = "MP7A1 {S}",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP7A1 {S}")
+		]=]
+	})
+	insert(self, {
+		Name = "MR-153",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MR-153")
+		]=]
+	})
+	insert(self, {
+		Name = "MTAR-21",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MTAR-21")
+		]=]
+	})
+	insert(self, {
+		Name = "Mauser C96",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Mauser C96")
+		]=]
+	})
+	insert(self, {
+		Name = "Maverick 88",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Maverick 88")
+		]=]
+	})
+	insert(self, {
+		Name = "Micro Uzi",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Micro Uzi")
+		]=]
+	})
+	insert(self, {
+		Name = "Mk 16",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Mk 16")
+		]=]
+	})
+	insert(self, {
+		Name = "NDM-86",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "NDM-86")
+		]=]
+	})
+	insert(self, {
+		Name = "NV4",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "NV4")
+		]=]
+	})
+	insert(self, {
+		Name = "NV4 Scoped",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "NV4 Scoped")
+		]=]
+	})
+	insert(self, {
+		Name = "Nine Seven Pistol",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Nine Seven Pistol")
+		]=]
+	})
+	insert(self, {
+		Name = "P90",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "P90")
+		]=]
+	})
+	insert(self, {
+		Name = "P90 Scoped",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "P90 Scoped")
+		]=]
+	})
+	insert(self, {
+		Name = "PKM",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "PKM")
+		]=]
+	})
+	insert(self, {
+		Name = "PP-19 Bizon",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "PP-19 Bizon")
+		]=]
+	})
+	insert(self, {
+		Name = "PPSH-41",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "PPSH-41")
+		]=]
+	})
+	insert(self, {
+		Name = "QBZ-95-1",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "QBZ-95-1")
+		]=]
+	})
+	insert(self, {
+		Name = "R700",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "R700")
+		]=]
+	})
+	insert(self, {
+		Name = "Creagle",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Creagle")
+		]=]
+	})
+	insert(self, {
+		Name = "RPK",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "RPK")
+		]=]
+	})
+	insert(self, {
+		Name = "RPK",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "RPK")
+		]=]
+	})
+	insert(self, {
+		Name = "RPK-74",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "RPK-74")
+		]=]
+	})
+	insert(self, {
+		Name = "Railgun",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Railgun")
+		]=]
+	})
+	insert(self, {
+		Name = "Remington",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Remington")
+		]=]
+	})
+	insert(self, {
+		Name = "Remington 870",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Remington 870")
+		]=]
+	})
+	insert(self, {
+		Name = "Remington New Model Army",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Remington New Model Army")
+		]=]
+	})
+	insert(self, {
+		Name = "Revolver",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Revolver")
+		]=]
+	})
+	insert(self, {
+		Name = "SCAR HAMR",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SCAR HAMR")
+		]=]
+	})
+	insert(self, {
+		Name = "SCAR PDW",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SCAR PDW")
+		]=]
+	})
+	insert(self, {
+		Name = "SCAR SV",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SCAR SV")
+		]=]
+	})
+	insert(self, {
+		Name = "SCAR-H",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SCAR-H")
+		]=]
+	})
+	insert(self, {
+		Name = "SCAR-H CQB",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SCAR-H CQB")
+		]=]
+	})
+	insert(self, {
+		Name = "SCAR-L",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SCAR-L")
+		]=]
+	})
+	insert(self, {
+		Name = "SIG MPX",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SIG MPX")
+		]=]
+	})
+	insert(self, {
+		Name = "SIG Sauer MPX",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SIG Sauer MPX")
+		]=]
+	})
+	insert(self, {
+		Name = "SKS",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SKS")
+		]=]
+	})
+	insert(self, {
+		Name = "SPAS 12",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SPAS 12")
+		]=]
+	})
+	insert(self, {
+		Name = "SR338",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SR338")
+		]=]
+	})
+	insert(self, {
+		Name = "SRM 1216",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SRM 1216")
+		]=]
+	})
+	insert(self, {
+		Name = "STG 77 A1",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "STG 77 A1")
+		]=]
+	})
+	insert(self, {
+		Name = "SW40",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SW40")
+		]=]
+	})
+	insert(self, {
+		Name = "Sasha",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Sasha")
+		]=]
+	})
+	insert(self, {
+		Name = "Savage 220",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Savage 220")
+		]=]
+	})
+	insert(self, {
+		Name = "TAR-21",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "TAR-21")
+		]=]
+	})
+	insert(self, {
+		Name = "Thompson",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Thompson")
+		]=]
+	})
+	insert(self, {
+		Name = "Thumper",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Thumper")
+		]=]
+	})
+	insert(self, {
+		Name = "Trench Shotgun",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Trench Shotgun")
+		]=]
+	})
+	insert(self, {
+		Name = "UMP-45",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "UMP-45")
+		]=]
+	})
+	insert(self, {
+		Name = "UMP-45 {S}",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "UMP-45 {S}")
+		]=]
+	})
+	insert(self, {
+		Name = "UMP-9 Tactical",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "UMP-9 Tactical")
+		]=]
+	})
+	insert(self, {
+		Name = "USAS-12",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "USAS-12")
+		]=]
+	})
+	insert(self, {
+		Name = "USP",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "USP")
+		]=]
+	})
+	insert(self, {
+		Name = "USP-S",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "USP-S")
+		]=]
+	})
+	insert(self, {
+		Name = "UZI",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "UZI")
+		]=]
+	})
+	insert(self, {
+		Name = "Urban Barrett M82",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Urban Barrett M82")
+		]=]
+	})
+	insert(self, {
+		Name = "VZ-61",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "VZ-61")
+		]=]
+	})
+	insert(self, {
+		Name = "Vector",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Vector")
+		]=]
+	})
+	insert(self, {
+		Name = "Vector /Scoped/ Suppressor/",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Vector /Scoped/ Suppressor/")
+		]=]
+	})
+	insert(self, {
+		Name = "Webley Mk IV",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Webley Mk IV")
+		]=]
+	})
+	insert(self, {
+		Name = "XM1014",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "XM1014")
+		]=]
+	})
+	insert(self, {
+		Name = "XM177E2",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "XM177E2")
+		]=]
+	})
+	insert(self, {
+		Name = "AR-15",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AR-15")
+		]=]
+	})
+	insert(self, {
+		Name = "Gustav",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Gustav")
+		]=]
+	})
+	insert(self, {
+		Name = "STF-12",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "STF-12")
+		]=]
+	})
+	insert(self, {
+		Name = "RPG-7 ",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "RPG-7 ")
+		]=]
+	})
+	insert(self, {
+		Name = "Grenade launcher",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Grenade launcher")
+		]=]
+	})
+	insert(self, {
+		Name = "M1911",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M1911")
+		]=]
+	})
+	insert(self, {
+		Name = "M4A1",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4A1")
+		]=]
+	})
+	insert(self, {
+		Name = "MP5K",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP5K")
+		]=]
+	})
+	insert(self, {
+		Name = "Pump Shotgun",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Pump Shotgun")
+		]=]
+	})
+	insert(self, {
+		Name = "M4",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4")
+		]=]
+	})
+	insert(self, {
+		Name = "AK74 PSO-1",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AK74 PSO-1")
+		]=]
+	})
+	insert(self, {
+		Name = "Beretta M92FS",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Beretta M92FS")
+		]=]
+	})
+	insert(self, {
+		Name = "Field Dressing 00]",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Field Dressing 00]")
+		]=]
+	})
+	insert(self, {
+		Name = "Frag Grenade",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Frag Grenade")
+		]=]
+	})
+	insert(self, {
+		Name = "G36",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "G36")
+		]=]
+	})
+	insert(self, {
+		Name = "Glock 17",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Glock 17")
+		]=]
+	})
+	insert(self, {
+		Name = "HK416A5S",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "HK416A5S")
+		]=]
+	})
+	insert(self, {
+		Name = "M4 Carbine M68",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M4 Carbine M68")
+		]=]
+	})
+	insert(self, {
+		Name = "MP412",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP412")
+		]=]
+	})
+	insert(self, {
+		Name = "PKM",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "PKM")
+		]=]
+	})
+	insert(self, {
+		Name = "AK47",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AK47")
+		]=]
+	})
+	insert(self, {
+		Name = " Paintball Gun",
+		Source = [=[
+			require(134012448849646).GetGun(%s, " Paintball Gun")
+		]=]
+	})
+	insert(self, {
+		Name = ".357",
+		Source = [=[
+			require(134012448849646).GetGun(%s, ".357")
+		]=]
+	})
+	insert(self, {
+		Name = "AK12",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AK12")
+		]=]
+	})
+	insert(self, {
+		Name = "AM4-S",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "AM4-S")
+		]=]
+	})
+	insert(self, {
+		Name = "Assault Rifle",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Assault Rifle")
+		]=]
+	})
+	insert(self, {
+		Name = "Desert Eagle",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Desert Eagle")
+		]=]
+	})
+	insert(self, {
+		Name = "Double-Barrel Shotgun",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Double-Barrel Shotgun")
+		]=]
+	})
+	insert(self, {
+		Name = "HK416",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "HK416")
+		]=]
+	})
+	insert(self, {
+		Name = "HK416-D  V2(Coyote Sight",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "HK416-D  V2(Coyote Sight")
+		]=]
+	})
+	insert(self, {
+		Name = "M249 SAW",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M249 SAW")
+		]=]
+	})
+	insert(self, {
+		Name = "M3A1",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "M3A1")
+		]=]
+	})
+	insert(self, {
+		Name = "MP5",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "MP5")
+		]=]
+	})
+	insert(self, {
+		Name = "PPSH 41",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "PPSH 41")
+		]=]
+	})
+	insert(self, {
+		Name = "Pistol",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Pistol")
+		]=]
+	})
+	insert(self, {
+		Name = "SMG",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "SMG")
+		]=]
+	})
+	insert(self, {
+		Name = "STG44",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "STG44")
+		]=]
+	})
+	insert(self, {
+		Name = "Shotgun",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Shotgun")
+		]=]
+	})
+	insert(self, {
+		Name = "Shotgun",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Shotgun")
+		]=]
+	})
+	insert(self, {
+		Name = "Tommy Gun",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "Tommy Gun")
+		]=]
+	})
+	insert(self, {
+		Name = "VSS VINTOREZ",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "VSS VINTOREZ")
+		]=]
+	})
+	insert(self, {
+		Name = "raigun",
+		Source = [=[
+			require(134012448849646).GetGun(%s, "raigun")
+		]=]
+	})
+	counter = 1
+end
+do
+	self = module.Vehicles
+	insert(self, {
+		Name = "Realistic Helicopter",
+		Source = [=[
+			require(9230060018).RAroblox(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Helicopter",
+		Source = [=[
+			require(12620186035).Huey(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Toyota Prius",
+		Source = [=[
+			require(14569474975).ugly(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "School Bus 1",
+		Source = [=[
+			require(14503924460).Tutorial(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "School Bus 2",
+		Source = [=[
+			require(14564115112).Tutorial(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "MK4 Supra",
+		Source = [=[
+			require(14654155525).supra(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mercedes Benz",
+		Source = [=[
+			require(14569455219).benz(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lamborghini Aventador",
+		Source = [=[
+			require(14504147510).Tutorial(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ford F150",
+		Source = [=[
+			require(14727884368).f150(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Honda  Civic (Dragster)",
+		Source = [=[
+			require(14519206662).Tutorial(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Cadillac Escalade",
+		Source = [=[
+			require(14503742758).Tutorial(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Atlas",
+		Source = [=[
+			require(4021554160).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Drill Car",
+		Source = [=[
+			require(11505758587).RAroblox(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ball Car",
+		Source = [=[
+			require(113646136533648)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lixue's Plane",
+		Source = [=[
+			require(12816340932).plane(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rammable Car",
+		Source = [=[
+			require(17747788054).car(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tank",
+		Source = [=[
+			require(17847930736).tank(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Flak Cannon",
+		Source = [=[
+			require(6554368638).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "USS Arleigh Burke",
+		Source = [=[
+			require(18678780845).SSARLEIGHBURKE(%s)
+			require(18678753273).missile(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "AH1Z",
+		Source = [=[
+			require(15396312233).AH1Z(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tiger 2",
+		Source = [=[
+			require(15398611506).TigerII(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "M1A2 Abrams",
+		Source = [=[
+			require(15398931187).M1A2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Panther G",
+		Source = [=[
+			require(14853575177).PANTHER_G(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "RS6",
+		Source = [=[
+			require(14843527426).RS6(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "BMP2",
+		Source = [=[
+			require(18128578585).BMP2(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Maus",
+		Source = [=[
+			require(18645323256).Maus(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "USS Nimitz",
+		Source = [=[
+			require(18678802692).USSNIMITZ(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "M1A2 Abrams Shed",
+		Source = [=[
+			require(18144970909).RAroblox(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "MBT Tank",
+		Source = [=[
+			require(6589756311).tank(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rocketship",
+		Source = [=[
+			require(4911813426).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "AC47",
+		Source = [=[
+			require(6589773874).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "ARC 170",
+		Source = [=[
+			require(6589771252).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Air Force One",
+		Source = [=[
+			require(6589764271).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "B-2",
+		Source = [=[
+			require(6589758872).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Delta 7",
+		Source = [=[
+			require(6589776082).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "F-15 E",
+		Source = [=[
+			require(6539699936).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "F-15E BA",
+		Source = [=[
+			require(6589780305).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "F/A 18 UPDATED",
+		Source = [=[
+			require(6589829200).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "F/A 18D",
+		Source = [=[
+			require(6589844048).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "F4 Phantom",
+		Source = [=[
+			require(6589847328).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Turrent",
+		Source = [=[
+			require(9113686175).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chevrolet Racista",
+		Source = [=[
+			require(10572586435).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Car",
+		Source = [=[
+			require(5114246939).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tonk",
+		Source = [=[
+			require(5216663162).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mini Excavator",
+		Source = [=[
+			require(11102724246).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Excavator",
+		Source = [=[
+			require(16999802471)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Skyline R34 GTR Nismo",
+		Source = [=[
+			require(6932842058).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "2006 Mitsubishi Lancer Evo IX",
+		Source = [=[
+			require(6937608494).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "2008 Honda S2000",
+		Source = [=[
+			require(6937611225).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "2016 Ford Transit Van",
+		Source = [=[
+			require(6937616939).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "2016 Mercedes C63 AMG",
+		Source = [=[
+			require(6937620939).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Bugatti Chiron",
+		Source = [=[
+			require(6937628900).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lotus F1 Car",
+		Source = [=[
+			require(6937695835).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rolls Royce Convertible",
+		Source = [=[
+			require(6938304561).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Rolls Royce Phantom",
+		Source = [=[
+			require(6938306647).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Volkswagen Golf V R32",
+		Source = [=[
+			require(6938339422).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Honda Integra Type R",
+		Source = [=[
+			require(6938343141).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "2013 Mercedes-Benz SLS AMG C197",
+		Source = [=[
+			require(6938347149).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mazda Rx7",
+		Source = [=[
+			require(6938350569).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Black Supra Widebody",
+		Source = [=[
+			require(6938353184).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Toyota AE86 Anime Wrap",
+		Source = [=[
+			require(6939742763).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Toyota AE86 Drift",
+		Source = [=[
+			require(6939750076).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "1986 Audi Sport Quattro S1 Rally Car",
+		Source = [=[
+			require(6940125471).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "2013 Ford Focus ST Rally Car",
+		Source = [=[
+			require(6940128966).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "1992 Honda NSX Type R",
+		Source = [=[
+			require(6940174400).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "1994 Toyota MR2 SW20 GT-S",
+		Source = [=[
+			require(6940249305).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "2016 Nissan GTR R35",
+		Source = [=[
+			require(6940251823).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "2018 Lotus Evora GT 430",
+		Source = [=[
+			require(6940254798).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Porsche 911 S Turbo",
+		Source = [=[
+			require(6940257585).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ford Focus RS",
+		Source = [=[
+			require(6950898543).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Black Moped (T to wheelie)",
+		Source = [=[
+			require(6937636870).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dirtbike (T to wheelie)",
+		Source = [=[
+			require(6937648233).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Honda HF2620 Racing Lawn Mower",
+		Source = [=[
+			require(6938358631).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Kawasaki Ninja H2R",
+		Source = [=[
+			require(6938363631).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "2013 Ducati Monster 1200R",
+		Source = [=[
+			require(6940119237).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Yamaha XT660R",
+		Source = [=[
+			require(6940133162).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Scania P340 with load",
+		Source = [=[
+			require(6938326195).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Scania R620 V8",
+		Source = [=[
+			require(6937654121).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "John Deere Tractor",
+		Source = [=[
+			require(6940141206).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mitshibushi Mixer Lorry",
+		Source = [=[
+			require(6940178708).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Quad 1 (Plain Red)",
+		Source = [=[
+			require(6950969704).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Quad 2 (For racing more than utility)",
+		Source = [=[
+			require(6938372238).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Some Massive Truck with functioning tower and winch",
+		Source = [=[
+			require(6951042442).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "John Deere Gator",
+		Source = [=[
+			require(6950975587).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "2019 Scania P420 With Dumper",
+		Source = [=[
+			require(6951045401).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Tow Truck with working winch and bed",
+		Source = [=[
+			require(6951047915).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Piper PA-28 Cherokee",
+		Source = [=[
+			require(6938384437).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Lockheed Martin F-35B",
+		Source = [=[
+			require(6939788712).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Bell AH-1Z Viper",
+		Source = [=[
+			require(6951069547).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "MH6 LITTLE BIRD",
+		Source = [=[
+			require(6951074744).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Stagecoach Double Decker Bus",
+		Source = [=[
+			require(6938329792).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "City Bus",
+		Source = [=[
+			require(6950961350).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "GTA 5 Style Taxi",
+		Source = [=[
+			require(6950964367).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "UK Police BMW X5 (Marked)",
+		Source = [=[
+			require(6937625906).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "UK Police Mercedes Sprinter",
+		Source = [=[
+			require(6938291405).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "UK Ambulance",
+		Source = [=[
+			require(6950947277).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "DaBaby Car",
+		Source = [=[
+			require(6950881228).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Free Candy Van",
+		Source = [=[
+			require(6950888310).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "McDonalds Meme Car",
+		Source = [=[
+			require(6951085949).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Horse",
+		Source = [=[
+			require(2992217896):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Skateboard",
+		Source = [=[
+			require(5866530494).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dababy Car",
+		Source = [=[
+			require(8886179495).Iexp(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dune Buggy (beige)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Dune Buggy (beige)")
+		]=]
+	})
+	insert(self, {
+		Name = "Dune Buggy (blue)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Dune Buggy (blue)")
+		]=]
+	})
+	insert(self, {
+		Name = "Dune Buggy (orange)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Dune Buggy (orange)")
+		]=]
+	})
+	insert(self, {
+		Name = "Light Utility Vehicle (black)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Light Utility Vehicle (black)")
+		]=]
+	})
+	insert(self, {
+		Name = "Light Utility Vehicle (green camo)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Light Utility Vehicle (green camo)")
+		]=]
+	})
+	insert(self, {
+		Name = "Light Utility Vehicle (pink)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Light Utility Vehicle (pink)")
+		]=]
+	})
+	insert(self, {
+		Name = "Light Utility Vehicle (white camo)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Light Utility Vehicle (white camo)")
+		]=]
+	})
+	insert(self, {
+		Name = "Motorcycle",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Motorcycle")
+		]=]
+	})
+	insert(self, {
+		Name = "Pickup Truck (blue)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Pickup Truck (blue)")
+		]=]
+	})
+	insert(self, {
+		Name = "Pickup Truck (bronze)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Pickup Truck (bronze)")
+		]=]
+	})
+	insert(self, {
+		Name = "Pickup Truck (white)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Pickup Truck (white)")
+		]=]
+	})
+	insert(self, {
+		Name = "Police Car",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Police Car")
+		]=]
+	})
+	insert(self, {
+		Name = "SUV (black)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "SUV (black)")
+		]=]
+	})
+	insert(self, {
+		Name = "SUV (blue)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "SUV (blue)")
+		]=]
+	})
+	insert(self, {
+		Name = "SUV (white)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "SUV (white)")
+		]=]
+	})
+	insert(self, {
+		Name = "Sedan (aqua)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Sedan (aqua)")
+		]=]
+	})
+	insert(self, {
+		Name = "Sedan (black)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Sedan (black)")
+		]=]
+	})
+	insert(self, {
+		Name = "Sedan (orange)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Sedan (orange)")
+		]=]
+	})
+	insert(self, {
+		Name = "Sedan (red)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Sedan (red)")
+		]=]
+	})
+	insert(self, {
+		Name = "Sedan (white)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Sedan (white)")
+		]=]
+	})
+	insert(self, {
+		Name = "Sports Car (blue)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Sports Car (blue)")
+		]=]
+	})
+	insert(self, {
+		Name = "Sports Car (red)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Sports Car (red)")
+		]=]
+	})
+	insert(self, {
+		Name = "Sports Car (white)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Sports Car (white)")
+		]=]
+	})
+	insert(self, {
+		Name = "Supercar (blue)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Supercar (blue)")
+		]=]
+	})
+	insert(self, {
+		Name = "Supercar (green)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Supercar (green)")
+		]=]
+	})
+	insert(self, {
+		Name = "Supercar (yellow)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Supercar (yellow)")
+		]=]
+	})
+	insert(self, {
+		Name = "Van (1970)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Van (1970)")
+		]=]
+	})
+	insert(self, {
+		Name = "Van (pro)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Van (pro)")
+		]=]
+	})
+	insert(self, {
+		Name = "Van (white)",
+		Source = [=[
+			require(12351577874).GetVehicle(%s, "Van (white)")
+		]=]
+	})
+	counter = 1
+end
+do
+	self = module.Utilities
+	insert(self, {
+		Name = "Hide.me",
+		Source = [=[
+			require(73610662913659)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Logger.wtf",
+		Source = [=[
+			require(120869500317355)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Simple Spy",
+		Source = [=[
+			require(95975374369103)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "CCP - MasterGamers Edit",
+		Source = [=[
+			require(78479855259811)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Sugma",
+		Source = [=[
+			require(11183244198):s("sugma", (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s))
+		]=]
+	})
+	insert(self, {
+		Name = "Tragically Underpowered Sugma",
+		Source = [=[
+			require(11191215077):tus((function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s))
+		]=]
+	})
+	insert(self, {
+		Name = "Exoliner",
+		Source = [=[
+			require(5002669725):Exoliner("lol", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Mr Bean Admin",
+		Source = [=[
+			require(15461018680):Fire({ Owners = { %s }, Prefix = ";" })
+		]=]
+	})
+	insert(self, {
+		Name = "Zombie Infection Gui",
+		Source = [=[
+			require(132003851498788)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Crystal Chat Hax",
+		Source = [=[
+			require(87431423837493)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ice Model Inserter",
+		Source = [=[
+			require(92663672927859)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Chat Logger",
+		Source = [=[
+			require(5139065634).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Arc Storage",
+		Source = [=[
+			require(7274736492)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Black Men's Admin",
+		Source = [=[
+			require(9849865333).Sub2BestMomentsHD(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ro-Exploit V7",
+		Source = [=[
+			require(117226651327622)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ro-Exploit V6",
+		Source = [=[
+			require(15888404352)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ro-Exploit V5",
+		Source = [=[
+			require(13895319375)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Ro-Exploit V4",
+		Source = [=[
+			require(13895606598)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Topkek 5.3",
+		Source = [=[
+			require(14006218970)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Topkek 5.2",
+		Source = [=[
+			require(14649399744)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Topkek 4.0 Stella",
+		Source = [=[
+			require(4949740784).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Topkek 4.0",
+		Source = [=[
+			require(14015289575)(%s, "4.0")
+		]=]
+	})
+	insert(self, {
+		Name = "Topkek 4.0 Extra",
+		Source = [=[
+			require(14015289575)(%s, "4.0 Extra")
+		]=]
+	})
+	insert(self, {
+		Name = "Topkek 3.0",
+		Source = [=[
+			require(14015289575)(%s, "3.0")
+		]=]
+	})
+	insert(self, {
+		Name = "Topkek 2.0",
+		Source = [=[
+			require(14015289575)(%s, "2.0")
+		]=]
+	})
+	insert(self, {
+		Name = "Topkek 0.8",
+		Source = [=[
+			require(14015289575)(%s, "0.8")
+		]=]
+	})
+	insert(self, {
+		Name = "Adionts Chat logger",
+		Source = [=[
+			require(12157891969)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Infinite Yeild FE (IY FE)",
+		Source = [=[
+			require(14035238433)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Infinite Yeild (IY)",
+		Source = [=[
+			require(71343221844748)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Infinite Yeild Reborn (IYR)",
+		Source = [=[
+			require(17799578371).IYReborn(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Infinite Yeild 2D (IY 2D)",
+		Source = [=[
+			require(13971900136)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Infinite Yeild Edit (IY Edit)",
+		Source = [=[
+			require(5390833042)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Adiont's Infinite Yeild (Adiont's IY)",
+		Source = [=[
+			require(11762041194)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Snake Venom",
+		Source = [=[
+			require(5784355926):SnakeVenomOwnerByIgorJogasPlay(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Snake Venom Owner",
+		Source = [=[
+			require(5169994842):SnakeVenom(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "HyperSkiddedAdmin",
+		Source = [=[
+			require(7652199956).HyperSkiddedAdmin(
+				%s,
+				Color3.fromRGB(255, 255, 255),
+				Color3.fromRGB(0, 0, 0),
+				"square",
+				true
+			)
+		]=]
+	})
+	insert(self, {
+		Name = "Sharkblood V2",
+		Source = [=[
+			require(6430681159):SharkBloodV2Giver(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Add HD Admin",
+		Source = [=[
+			require(138225832689461)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Add Kohl's Admin Infinite",
+		Source = [=[
+			require(4976432351):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Add Kohl's Admin Beta",
+		Source = [=[
+			require(101937151928743)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Add Adonis Admin",
+		Source = [=[
+			require(113395415824171)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "HD Admin Rankless",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			_G.HDAdminMain:GetModule("cf"):SetRank(player, game.CreatorId, 0, "Perm")
+		]=]
+	})
+	insert(self, {
+		Name = "HD Admin Vip",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			_G.HDAdminMain:GetModule("cf"):SetRank(player, game.CreatorId, 1, "Perm")
+		]=]
+	})
+	insert(self, {
+		Name = "HD Admin Mod",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			_G.HDAdminMain:GetModule("cf"):SetRank(player, game.CreatorId, 2, "Perm")
+		]=]
+	})
+	insert(self, {
+		Name = "HD Admin Admin",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			_G.HDAdminMain:GetModule("cf"):SetRank(player, game.CreatorId, 3, "Perm")
+		]=]
+	})
+	insert(self, {
+		Name = "HD Admin HeadAdmin",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			_G.HDAdminMain:GetModule("cf"):SetRank(player, game.CreatorId, 4, "Perm")
+		]=]
+	})
+	insert(self, {
+		Name = "HD Admin Owner",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			_G.HDAdminMain:GetModule("cf"):SetRank(player, game.CreatorId, 5, "Perm")
+		]=]
+	})
+	insert(self, {
+		Name = "HD Admin Above Owner",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			_G.HDAdminMain:GetModule("cf"):SetRank(player, game.CreatorId, math.huge, "Perm")
+		]=]
+	})
+	insert(self, {
+		Name = "Khols Admin Infinite Rankless",
+		Source = [=[
+			_G.setPower:Fire(%s, 0)
+		]=]
+	})
+	insert(self, {
+		Name = "Khols Admin Infinite Vip",
+		Source = [=[
+			_G.setPower:Fire(%s, 1)
+		]=]
+	})
+	insert(self, {
+		Name = "Khols Admin Infinite Mod",
+		Source = [=[
+			_G.setPower:Fire(%s, 2)
+		]=]
+	})
+	insert(self, {
+		Name = "Khols Admin Infinite Admin",
+		Source = [=[
+			_G.setPower:Fire(%s, 3)
+		]=]
+	})
+	insert(self, {
+		Name = "Khols Admin Infinite Super Admin",
+		Source = [=[
+			_G.setPower:Fire(%s, 4)
+		]=]
+	})
+	insert(self, {
+		Name = "Khols Admin Infinite Owner",
+		Source = [=[
+			_G.setPower:Fire(%s, 5)
+		]=]
+	})
+	insert(self, {
+		Name = "Khols Admin Infinite Creator",
+		Source = [=[
+			_G.setPower:Fire(%s, 6)
+		]=]
+	})
+	insert(self, {
+		Name = "Rocky Admin",
+		Source = [=[
+			require(7163694262).AddRocky(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Birb Admin",
+		Source = [=[
+			require(5315895355):BirbAdmin(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Frank's Admin",
+		Source = [=[
+			require(5506895582):FranksAdmin("Frank", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Quantom Admin",
+		Source = [=[
+			require(12144872922):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Spark Admin",
+		Source = [=[
+			require(5092096919)(%s, ";")
+		]=]
+	})
+	insert(self, {
+		Name = "Stratosphere Admin",
+		Source = [=[
+			require(4741673518).load(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Undetected Admin",
+		Source = [=[
+			require(4953013815):stfu(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "MML Admin",
+		Source = [=[
+			require(12109440243).MMLV3(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Dex",
+		Source = [=[
+			require(14572394952)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Clientside Dex",
+		Source = [=[
+			require(121930314906129)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Custom Dex",
+		Source = [=[
+			require(107826504628867)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Legacy Dex",
+		Source = [=[
+			require(12147037675)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Clientside Legacy Dex",
+		Source = [=[
+			require(12146632330):Fire(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Teefus's Exoliner",
+		Source = [=[
+			require(4458722193):Exoliner("lol", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Exoliner V1",
+		Source = [=[
+			require(4658036496):Fire("cCcZ[r@@,Vq8tg@d}.n<C~IjUM+IQ`", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "Exoliner V2",
+		Source = [=[
+			require(16308206484)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Intent Admin",
+		Source = [=[
+			require(7015385529):Fire("Intent", %s)
+		]=]
+	})
+	insert(self, {
+		Name = "F3X Btools",
+		Source = [=[
+			require(113288000168430)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Clientside F3X Btools",
+		Source = [=[
+			require(101933472974370)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "Btools",
+		Source = [=[
+			require(16530393933)(%s)
+		]=]
+	})
+	insert(self, {
+		Name = "HD Admin Unban All",
+		Source = [=[
+			dataStoreService
+				:GetDataStore("HDAdminSystemData" .. _G.HDAdminMain.settings.SystemDataStoreVersion)
+				:RemoveAsync("Banland")
+		]=]
+	})
+	insert(self, {
+		Name = "Commander Admin Unban All",
+		Source = [=[
+			dataStoreService:GetDataStore("commander.bans"):RemoveAsync("data")
+		]=]
+	})
+	insert(self, {
+		Name = "Kohl's Admin Infinite Unban All",
+		Source = [=[
+			local banana = replicatedStorage:FindFirstChild("b\a\n\a\n\a") :: StringValue?
+			if banana then
+				local ban = banana:FindFirstChild("\b\a\n") :: StringValue?
+				if ban then
+					ban.Value = ""
+				end
+			end
+		]=]
+	})
+	insert(self, {
+		Name = "Anti Leave",
+		Source = [=[
+			require(12673588283)
+		]=]
+	})
+	insert(self, {
+		Name = "Anti Ban Gui",
+		Source = [=[
+			require(12179326311)(%s)
+		]=]
+	})
+	counter = 1
+end
+do
+	self = module.Sounds
+	insert(self, {
+		Name = "Minecraft - Ransom",
+		Source = [=[
+			return 107042626686342
+		]=]
+	})
+	insert(self, {
+		Name = "Minecraft - Roxxane",
+		Source = [=[
+			return 129754063325108
+		]=]
+	})
+	insert(self, {
+		Name = "Minecraft - Panini",
+		Source = [=[
+			return 99867280452336
+		]=]
+	})
+	insert(self, {
+		Name = "Nova - Not Around",
+		Source = [=[
+			return 6902400044
+		]=]
+	})
+	insert(self, {
+		Name = "Tears For Fears - Everybody wants to rule the world",
+		Source = [=[
+			return 87209527034670
+		]=]
+	})
+	insert(self, {
+		Name = "KSI - Thick of it",
+		Source = [=[
+			return 138539629485431
+		]=]
+	})
+	insert(self, {
+		Name = "Parviz - IevanPolkka",
+		Source = [=[
+			return 124971750815923
+		]=]
+	})
+	insert(self, {
+		Name = "Tobu - Candyland",
+		Source = [=[
+			return 118939739460633
+		]=]
+	})
+	insert(self, {
+		Name = "??? - So Far Gone",
+		Source = [=[
+			return 75219206598801
+		]=]
+	})
+	insert(self, {
+		Name = "Playboi Carti - Timeless",
+		Source = [=[
+			return 80343527981163
+		]=]
+	})
+	insert(self, {
+		Name = "Playboi Carti - Jump",
+		Source = [=[
+			return 132595425598147
+		]=]
+	})
+	insert(self, {
+		Name = "Alice Deejay - Better off alone",
+		Source = [=[
+			return 79507677596805
+		]=]
+	})
+	insert(self, {
+		Name = "Juice World - ???",
+		Source = [=[
+			return 126378483128229
+		]=]
+	})
+	insert(self, {
+		Name = "Travis Scott - ???",
+		Source = [=[
+			return 99317433958179
+		]=]
+	})
+	insert(self, {
+		Name = "??? - Kablam",
+		Source = [=[
+			return 95997609837186
+		]=]
+	})
+	insert(self, {
+		Name = "??? - Cochise",
+		Source = [=[
+			return 90728676189307
+		]=]
+	})
+	insert(self, {
+		Name = "The Weeknd - In Your Eyes",
+		Source = [=[
+			return 103551490388656
+		]=]
+	})
+	insert(self, {
+		Name = "XXXTentacion & Trippie Red - ???",
+		Source = [=[
+			return 105663787518318
+		]=]
+	})
+	insert(self, {
+		Name = "XXXTentacion - Teeth",
+		Source = [=[
+			return 87570282919319
+		]=]
+	})
+	counter = 1
+end
+do
+	self = module.Commands
+	insert(self, {
+		Name = "Kill",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			player.Character:FindFirstChildOfClass("Humanoid").Health = 0
+		]=]
+	})
+	insert(self, {
+		Name = "Kick",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			player:Kick()
+		]=]
+	})
+	insert(self, {
+		Name = "Destroy",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			player:Destroy()
+		]=]
+	})
+	insert(self, {
+		Name = "Heal",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			player.Character:FindFirstChildOfClass("Humanoid").Health =
+				player.Character:FindFirstChildOfClass("Humanoid").MaxHealth
+		]=]
+	})
+	insert(self, {
+		Name = "God",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			player.Character:FindFirstChildOfClass("Humanoid").MaxHealth = math.huge
+			player.Character:FindFirstChildOfClass("Humanoid").Health = math.huge
+		]=]
+	})
+	insert(self, {
+		Name = "UnGod",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			player.Character:FindFirstChildOfClass("Humanoid").MaxHealth = 100
+			player.Character:FindFirstChildOfClass("Humanoid").Health = 100
+		]=]
+	})
+	insert(self, {
+		Name = "Fast",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			player.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = 64
+		]=]
+	})
+	insert(self, {
+		Name = "Slow",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			player.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = 4
+		]=]
+	})
+	insert(self, {
+		Name = "Normal",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			player.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = 16
+		]=]
+	})
+	insert(self, {
+		Name = "Respawn",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			player:LoadCharacter()
+		]=]
+	})
+	insert(self, {
+		Name = "Rig6",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			if player.Character:FindFirstChildOfClass("Humanoid").RigType == Enum.HumanoidRigType.R15 then
+				local HumanoidDescription: HumanoidDescription =
+					players:GetHumanoidDescriptionFromUserId(player.CharacterAppearanceId)
+				local Model: Model =
+					players:CreateHumanoidModelFromDescription(HumanoidDescription, Enum.HumanoidRigType.R6)
+				Model:PivotTo(player.Character:GetPivot())
+				Model.Name = player.Name
+				player.Character = Model
+				Model.Parent = workspace
+			end
+		]=]
+	})
+	insert(self, {
+		Name = "Rig15",
+		Source = [=[
+			local player = (function(name)
+	for index, value in game:GetService("Players"):GetPlayers() do
+		if string.sub(string.lower(value.Name), 0, string.len(name)) == string.lower(name) then
+			return value
+		end
+	end
+	return nil
+end)(%s)
+			if player.Character:FindFirstChildOfClass("Humanoid").RigType == Enum.HumanoidRigType.R6 then
+				local HumanoidDescription: HumanoidDescription =
+					players:GetHumanoidDescriptionFromUserId(player.CharacterAppearanceId)
+				local Model: Model =
+					players:CreateHumanoidModelFromDescription(HumanoidDescription, Enum.HumanoidRigType.R15)
+				Model:PivotTo(player.Character:GetPivot())
+				Model.Name = player.Name
+				player.Character = Model
+				Model.Parent = workspace
+			end
+		]=]
+	})
+	counter = 1
+end
+do
+	module.Filter = {
+		-- Gears
+		["C4"] = true,
+		["Random Items 2"] = true,
+		["Fesh Tools"] = true,
+		["Chirunoo's Guns"] = true,
+		["wpnxe tools REAL"] = true,
+		["Rare Tool Pack 2"] = true,
+		["Random Items 1"] = true,
+		["Pootis"] = true,
+		["Substrike"] = true,
+		["Squid Bomb"] = true,
+		["Burger"] = true,
+		["Rocket Launcher"] = true,
+		["Bazooka"] = true,
+		["Random Tools 2"] = true,
+		-- Scripts
+		["Desolate"] = true,
+		["John Doe"] = true,
+		["Bomb Vest V1"] = true,
+		["Bomb Vest V2"] = true,
+		["Grab Knife V4"] = true,
+		["Grab Knife V4 Premium"] = true,
+		["Kazoo Kid"] = true,
+		["Neko V2"] = true,
+		["Waifu"] = true,
+		["Acorn Neko"] = true,
+		["Aesthetic Neko"] = true,
+		["Furry Neko"] = true,
+		["Idk Neko"] = true,
+		["Idk2 Neko"] = true,
+		["Red Neko"] = true,
+		["Origional Neko"] = true,
+		["Noob Neko"] = true,
+		["Moves+ Neko"] = true,
+		["Maid+ Neko"] = true,
+		["Maid Neko"] = true,
+		["Kawaii Pink Neko Owner"] = true,
+		["Kawaii Shark Neko"] = true,
+		["Kawaii Pink Neko"] = true,
+		["Nuclear Missile Launcher Edit"] = true,
+		["Nuclear Missile Launcher"] = true,
+		["Nuclear Missile"] = true,
+		-- Utilities
+		["Sealio V2.1 Guns"] = true,
+		["Sealio V2 Guns"] = true,
+		["Sealio V1 Guns"] = true,
+		["CCP - MasterGamers Edit"] = true,
+		["Rocky Admin"] = true,
+		["F3X Btools"] = true,
+		["Btools"] = true,
+		["Sugma"] = true,
+		["Tragically Underpowered Sugma"] = true,
+		["Exoliner"] = true,
+		["Mr Bean Admin"] = true,
+		["MML Admin"] = true,
+		["Dex"] = true,
+		["Custom Dex"] = true,
+		["Legacy Dex"] = true,
+		["Arc Storage"] = true,
+		["Black Men's Admin"] = true,
+		["Ro-Exploit V7"] = true,
+		["Ro-Exploit V6"] = true,
+		["Ro-Exploit V5"] = true,
+		["Ro-Exploit V4"] = true,
+		["Topkek 5.3"] = true,
+		["Topkek 5.2"] = true,
+		["Topkek 4.0 Stella"] = true,
+		["Topkek 4.0"] = true,
+		["Topkek 4.0 Extra"] = true,
+		["Topkek 3.0"] = true,
+		["Topkek 2.0"] = true,
+		["Topkek 0.8"] = true,
+		["Infinite Yeild (IY)"] = true,
+		["Infinite Yeild Reborn (IYR)"] = true,
+		["Infinite Yeild 2D (IY 2D)"] = true,
+		["Infinite Yeild Edit (IY Edit)"] = true,
+		["Adiont's Infinite Yeild (Adiont's IY)"] = true,
+		["Snake Venom"] = true,
+		["Snake Venom Owner"] = true,
+		["HyperSkiddedAdmin"] = true,
+		["Sharkblood V2"] = true,
+		["Add HD Admin"] = true,
+		["HD Admin Owner"] = true,
+		["HD Admin Above Owner"] = true,
+		["Add Kohl's Admin Infinite"] = true,
+		["Add Kohl's Admin Beta"] = true,
+		["Add Adonis Admin"] = true,
+		["Add Adonis Admin Nightly"] = true,
+		["Birb Admin"] = true,
+		["Frank's Admin"] = true,
+		["Quantom Admin"] = true,
+		["Spark Admin"] = true,
+		["Stratosphere Admin"] = true,
+		["Undetected Admin"] = true,
+		["Teefus's Exoliner"] = true,
+		["Exoliner V1"] = true,
+		["Exoliner V2"] = true,
+		["Intent Admin"] = true,
+		["Felipe Ascension"] = true,
+		["Felipe Ascension Full"] = true,
+		["Felipe EDIT"] = true,
+		["Holy Hand Grenade V1"] = true,
+		["Fat's Toolpack V3"] = true,
+		["Crystal Chat Hax"] = true
+	}
+	for index, value in module.Hubs do
+		if value.Name == "Neutron Hub" then
+			continue
+		end
+		module.Filter[value.Name] = true
+	end
+	for index, value in module.Maps do
+		module.Filter[value.Name] = true
+	end
+end
+do
+	for index, entry in module.Scripts do
+		insert(module.Requires, entry)
+	end
+	for index, entry in module.Gears do
+		insert(module.Requires, entry)
+	end
+	for index, entry in module.Hubs do
+		insert(module.Requires, entry)
+	end
+	for index, entry in module.Maps do
+		insert(module.Requires, entry)
+	end
+	for index, entry in module.Guns do
+		insert(module.Requires, entry)
+	end
+	for index, entry in module.Vehicles do
+		insert(module.Requires, entry)
+	end
+	for index, entry in module.Utilities do
+		insert(module.Requires, entry)
+	end
+end
+return module
